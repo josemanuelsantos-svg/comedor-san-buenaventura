@@ -1,10 +1,8 @@
-const CACHE_NAME = 'comedor-sb-v3';
+const CACHE_NAME = 'comedor-sb-v4';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/manifest.json',
-  '/src/main.tsx',
-  '/src/index.css'
+  '/manifest.json'
 ];
 
 self.addEventListener('install', (e) => {
@@ -30,7 +28,6 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  // Ignorar peticiones de Firebase Firestore / Auth o esquemas no http
   if (
     e.request.method !== 'GET' || 
     !e.request.url.startsWith(self.location.origin) ||
@@ -40,6 +37,26 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  const url = new URL(e.request.url);
+  const isNavigation = e.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('/index.html');
+
+  if (isNavigation) {
+    // Network-first para asegurar que las actualizaciones de la app lleguen al instante
+    e.respondWith(
+      fetch(e.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(e.request).then((res) => res || caches.match('/index.html')))
+    );
+    return;
+  }
+
+  // Stale-while-revalidate para el resto de recursos estáticos
   e.respondWith(
     caches.match(e.request).then((cachedResponse) => {
       const fetchPromise = fetch(e.request).then((networkResponse) => {

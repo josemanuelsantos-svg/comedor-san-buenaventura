@@ -384,7 +384,7 @@ input[type="range"]::-webkit-slider-thumb:active {
 
   </style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-105 min-h-screen transition-colors duration-300">
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300">
   
   <!-- Contenedor Raíz de React -->
   <div id="app-root"></div>
@@ -865,55 +865,56 @@ export default function App() {
         ))}
       </div>
 
-      {/* Cabecera Institucional Colegio San Buenaventura (Mobile-First) */}
-      <header className="bg-white/90 dark:bg-slate-950/90 border-b border-slate-200/70 dark:border-slate-800/70 sticky top-0 z-20 shadow-sm backdrop-blur-xl print:hidden">
-        {/* Cinta Superior Institucional */}
-        <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-slate-200 text-[10px] py-1.5 px-3 sm:px-4">
-          <div className="max-w-4xl mx-auto flex justify-between items-center gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className={`w-2 h-2 rounded-full ${isOnline ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" : "bg-orange-500 animate-pulse"}`}></span>
-                <span className="font-bold tracking-wide uppercase hidden xs:inline">
-                  {isOnline ? <span className="text-emerald-400 font-mono">EN LÍNEA</span> : <span className="text-orange-400 font-mono">OFFLINE</span>}
-                </span>
-              </div>
-              <span className="text-slate-600 hidden sm:inline">•</span>
-              <span className="text-amber-300/95 font-extrabold tracking-wide truncate flex items-center gap-1">
-                <span>☦</span>
-                <span>Paz y Bien • Colegio San Buenaventura</span>
+      {/* Cinta Superior Institucional (no fija al hacer scroll para ganar espacio en móvil) */}
+      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-slate-200 text-[10px] py-1.5 px-3 sm:px-4 print:hidden">
+        <div className="max-w-4xl mx-auto flex justify-between items-center gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span className={`w-2 h-2 rounded-full ${isOnline ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" : "bg-orange-500 animate-pulse"}`}></span>
+              <span className="font-bold tracking-wide uppercase hidden xs:inline">
+                {isOnline ? <span className="text-emerald-400 font-mono">EN LÍNEA</span> : <span className="text-orange-400 font-mono">OFFLINE</span>}
               </span>
             </div>
+            <span className="text-slate-600 hidden sm:inline">•</span>
+            <span className="text-amber-300/95 font-extrabold tracking-wide truncate flex items-center gap-1">
+              <span>☦</span>
+              <span>Paz y Bien • Colegio San Buenaventura</span>
+            </span>
+          </div>
 
-            <div className="flex items-center gap-2.5 sm:gap-4 font-bold text-[10px] shrink-0">
-              <a 
-                href={appSettings?.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing"} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="text-white hover:text-white transition-all flex items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 px-3 py-1 rounded-full border border-emerald-300/40 shadow-sm shadow-emerald-950/40 active:scale-95 font-black text-[11px]"
-                title="Abrir Menú del Mes en Google Drive"
-              >
-                <UtensilsCrossed className="w-3.5 h-3.5 text-emerald-200" />
-                <span>Menú del Mes</span>
-                <ExternalLink className="w-2.5 h-2.5 opacity-90 hidden sm:inline" />
-              </a>
-              <a 
-                href={appSettings?.incidenciasUrl || "https://comedorcsb-incidencias.vercel.app/"} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="text-amber-300 hover:text-amber-200 transition-colors flex items-center gap-1 bg-amber-500/15 px-2 py-0.5 rounded-full border border-amber-400/20"
-                title="Abrir Gestión de Incidencias en el Comedor"
-              >
-                <AlertTriangle className="w-3 h-3 text-amber-400" />
-                <span>Incidencias</span>
-                <ExternalLink className="w-2.5 h-2.5 opacity-75 hidden sm:inline" />
-              </a>
-              <button onClick={() => setShowHelp(true)} className="text-blue-200 hover:text-white transition-colors flex items-center gap-1">
-                <HelpCircle className="w-3.5 h-3.5 text-blue-400" />
-                <span className="hidden sm:inline">Ayuda</span>
-              </button>
-            </div>
+          <div className="flex items-center gap-2 sm:gap-3 font-bold text-[10px] shrink-0">
+            <a 
+              href={appSettings?.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing"} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-white hover:text-white transition-all flex items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 px-3 py-1 rounded-full border border-emerald-300/40 shadow-sm shadow-emerald-950/40 active:scale-95 font-black text-[11px]"
+              title="Abrir Menú del Mes en Google Drive"
+            >
+              <UtensilsCrossed className="w-3.5 h-3.5 text-emerald-200" />
+              <span>Menú del Mes</span>
+              <ExternalLink className="w-2.5 h-2.5 opacity-90 hidden sm:inline" />
+            </a>
+            <a 
+              href={appSettings?.incidenciasUrl || "https://comedorcsb-incidencias.vercel.app/"} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-amber-300 hover:text-amber-200 transition-colors flex items-center gap-1 bg-amber-500/15 px-2 py-0.5 rounded-full border border-amber-400/20"
+              title="Abrir Gestión de Incidencias en el Comedor"
+            >
+              <AlertTriangle className="w-3 h-3 text-amber-400" />
+              <span>Incidencias</span>
+              <ExternalLink className="w-2.5 h-2.5 opacity-75 hidden sm:inline" />
+            </a>
+            <button onClick={() => setShowHelp(true)} className="text-blue-200 hover:text-white transition-colors flex items-center gap-1">
+              <HelpCircle className="w-3.5 h-3.5 text-blue-400" />
+              <span className="hidden sm:inline">Ayuda</span>
+            </button>
           </div>
         </div>
+      </div>
+
+      {/* Cabecera Institucional Colegio San Buenaventura (Mobile-First) */}
+      <header className="bg-white/90 dark:bg-slate-950/90 border-b border-slate-200/70 dark:border-slate-800/70 sticky top-0 z-20 shadow-sm backdrop-blur-xl print:hidden">
         
         {/* Barra Principal de Marca y Selector de Vistas Táctil */}
         <div className="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
@@ -996,7 +997,7 @@ export default function App() {
             </button>
             
             <div className="space-y-4 text-left">
-              <div className="flex items-center gap-3 pb-3 border-b border-slate-150 dark:border-slate-700">
+              <div className="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-700">
                 <img src="https://i.ibb.co/YvMv3Qx/Logo-sin-fondo.png" alt="Logo SB" className="w-9 h-9 object-contain" />
                 <div>
                   <h3 className="font-black text-slate-800 dark:text-slate-100 text-base leading-tight">Guía Rápida • Comedor SB</h3>
@@ -1043,6 +1044,7 @@ export default function App() {
               registrosHoy={registros} 
               appSettings={appSettings}
               showToast={showToast}
+              isOnline={isOnline}
             />
           )}
           {view === "admin" && (
@@ -1095,7 +1097,7 @@ export default function App() {
 }
 
 // VISTA PROFESOR: Formulario paso a paso
-function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
+function TeacherView({ db, user, registrosHoy, appSettings, showToast, isOnline = true }) {
   // Configuración clase por defecto (Productividad Profesor 1)
   const defaultClass = useMemo(() => {
     const saved = localStorage.getItem("comedor_default_class");
@@ -1687,7 +1689,17 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
         documentData[act.id] = Number(formData[act.id]) || 0;
       });
 
-      await setDoc(doc(db, "registros_diarios", docId), documentData);
+      let queuedOffline = !isOnline;
+      if (isOnline) {
+        await Promise.race([
+          setDoc(doc(db, "registros_diarios", docId), documentData),
+          new Promise((resolve) => setTimeout(() => { queuedOffline = true; resolve(); }, 4000))
+        ]);
+      } else {
+        setDoc(doc(db, "registros_diarios", docId), documentData).catch(err => {
+          console.warn("Offline queued write error:", err);
+        });
+      }
       
       // Registrar evento en auditoría de forma segura
       try {
@@ -1771,7 +1783,12 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
           origin: { y: 0.75 }
         });
       }
-      showToast("¡Asistencia enviada a cocina con éxito!", "success");
+      showToast(
+        queuedOffline
+          ? "Sin conexión: parte guardado en cola local. Se sincronizará automáticamente."
+          : "¡Asistencia enviada a cocina con éxito!",
+        queuedOffline ? "warning" : "success"
+      );
     } catch (error) { 
       console.error(error);
       showToast("Error de conexión. Se guardará localmente.", "error"); 
@@ -1797,11 +1814,26 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
 
   const todaySpecialBanner = useMemo(() => {
     const dow = new Date().getDay();
-    if (dow === 1) return { icon: "📖", text: "Hoy Lunes: Catequesis en 4º de Primaria", tone: "amber" };
-    if (dow === 2) return { icon: "📖🤖", text: "Hoy Martes: Catequesis (3º Pri) y Turno de Robótica", tone: "amber" };
-    if (dow === 4) return { icon: "🤖", text: "Hoy Jueves: Turno de Robótica (4ºA, 4ºC, 5ºC, 6ºA, 6ºC)", tone: "cyan" };
+    const daysEs = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+    const activeToday = [];
+    (appSettings?.actividades || []).forEach(act => {
+      const cursosHoy = Object.entries(act.schedule || {})
+        .filter(([, days]) => Array.isArray(days) && days.includes(dow))
+        .map(([curso]) => curso);
+      if (cursosHoy.length > 0) {
+        const icon = act.icon === "Bot" ? "🤖" : "📖";
+        activeToday.push({ icon, label: `${act.nombre} (${cursosHoy.join(", ")})` });
+      }
+    });
+    if (activeToday.length > 0) {
+      return {
+        icon: activeToday.map(a => a.icon).join(""),
+        text: `Hoy ${daysEs[dow]}: ${activeToday.map(a => a.label).join(" y ")}`,
+        tone: "amber"
+      };
+    }
     return { icon: "🍽️", text: "Servicio diario de Comedor Escolar San Buenaventura", tone: "blue" };
-  }, []);
+  }, [appSettings?.actividades]);
 
   const findGroupRecord = (etp, crs, ltr) => {
     return (registrosHoy || []).find(r => r.etapa === etp && r.curso === crs && r.letra === ltr);
@@ -2195,6 +2227,27 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
               </div>
             </div>
             
+            {/* Aviso de última edición si se está corrigiendo un parte existente */}
+            {yaRegistrado && isEditing && (
+              <div className="bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-bold">
+                  <Edit3 className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    Corrigiendo parte enviado
+                    {yaRegistrado.timestamp ? ` a las ${new Date(yaRegistrado.timestamp).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}` : ""}
+                    {yaRegistrado.profesorNombre ? ` (${yaRegistrado.profesorNombre})` : ""}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsEditing(false)}
+                  className="text-[11px] font-extrabold text-amber-700 dark:text-amber-400 underline shrink-0"
+                >
+                  Cancelar
+                </button>
+              </div>
+            )}
+
             {yaRegistrado && !isEditing ? (
                <div className="bg-gradient-to-tr from-blue-50 to-indigo-50/60 dark:from-blue-950/20 dark:to-indigo-950/20 p-5 sm:p-6 rounded-3xl text-center border-blue-200/80 dark:border-blue-900 border-2 animate-scale-up shadow-md">
                   <div className="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-3 shadow-inner">
@@ -2270,7 +2323,7 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
                     <button 
                       type="button"
                       onClick={enableEditMode} 
-                      className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-black py-3.5 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs shadow-md active:scale-98"
+                      className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-black py-3.5 rounded-2xl transition-all flex items-center justify-center gap-2 text-xs shadow-md active:scale-95"
                     >
                       <Edit3 className="w-4 h-4" /> Modificar Datos de esta Aula
                     </button>
@@ -2569,7 +2622,7 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
                                 ? "bg-red-50/50 dark:bg-red-950/20 border-red-300 dark:border-red-800/70" 
                                 : isAttending
                                   ? "bg-emerald-50/40 dark:bg-emerald-950/15 border-emerald-300 dark:border-emerald-800/60"
-                                  : "bg-slate-50/60 dark:bg-slate-850/40 border-slate-200 dark:border-slate-800 opacity-75"
+                                  : "bg-slate-50/60 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 opacity-75"
                             }`}
                           >
                             <div className="flex items-start justify-between gap-2 mb-2">
@@ -2681,13 +2734,13 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
                   {/* Listado Dietas Temporales de Hoy */}
                   {manualEspeciales.length > 0 && (
                     <div className="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
-                      <span className="block text-[11px] font-bold text-slate-400 dark:text-slate-505 uppercase tracking-wider">Dietas ocasionales de hoy</span>
+                      <span className="block text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Dietas ocasionales de hoy</span>
                       {manualEspeciales.map(esp => (
-                        <div key={esp.id} className="flex justify-between items-center bg-blue-50/30 dark:bg-blue-955/10 p-3 rounded-xl border border-blue-100/40 dark:border-blue-900/30 animate-scale-up">
+                        <div key={esp.id} className="flex justify-between items-center bg-blue-50/30 dark:bg-blue-950/10 p-3 rounded-xl border border-blue-100/40 dark:border-blue-900/30 animate-scale-up">
                           <div>
-                            <div className="font-bold text-sm text-slate-800 dark:text-slate-202">{esp.nombre}</div>
+                            <div className="font-bold text-sm text-slate-800 dark:text-slate-200">{esp.nombre}</div>
                             <div className="text-[11px] text-blue-700 dark:text-blue-400 font-medium flex items-center gap-1.5 flex-wrap mt-0.5">
-                              {esp.dietaBlanda && <span className="bg-blue-100 dark:bg-blue-950 text-blue-850 dark:text-blue-350 px-1.5 py-0.5 rounded text-[9px] uppercase font-bold">Blanda</span>}
+                              {esp.dietaBlanda && <span className="bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 px-1.5 py-0.5 rounded text-[9px] uppercase font-bold">Blanda</span>}
                               <span>{esp.nota}</span>
                             </div>
                           </div>
@@ -2707,25 +2760,25 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
                   {!showSpecialForm ? (
                     <button 
                       onClick={() => setShowSpecialForm(true)} 
-                      className="w-full py-3 border-2 border-dashed border-slate-200 dark:border-slate-855 rounded-xl text-xs text-slate-500 hover:text-blue-600 hover:border-blue-400 dark:hover:text-blue-400 dark:hover:border-blue-800 transition-all font-bold flex justify-center items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-850/50"
+                      className="w-full py-3 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-500 hover:text-blue-600 hover:border-blue-400 dark:hover:text-blue-400 dark:hover:border-blue-800 transition-all font-bold flex justify-center items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800/50"
                     >
                       <Plus className="w-4 h-4"/> Añadir Alumno Temporal (Sólo para hoy)
                     </button>
                   ) : (
-                    <div className="bg-slate-50 dark:bg-slate-850/40 p-4 rounded-xl space-y-3 border border-blue-100 dark:border-blue-950/50 animate-slide-up">
+                    <div className="bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl space-y-3 border border-blue-100 dark:border-blue-950/50 animate-slide-up">
                       <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-xs">
                         <Info className="w-3.5 h-3.5"/> Dieta Ocasional (No se guarda en Ajustes)
                       </div>
                       
                       <input 
-                        className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg outline-none text-sm text-slate-855 dark:text-slate-100" 
+                        className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg outline-none text-sm text-slate-800 dark:text-slate-100" 
                         placeholder="Nombre completo (Ej: Lucas)" 
                         value={nuevoEspecial.nombre} 
                         onChange={e => setNuevoEspecial(prev => ({ ...prev, nombre: e.target.value }))}
                       />
                       
                       <div className="flex flex-col gap-2">
-                        <span className="text-[10px] font-bold text-slate-400 dark:text-slate-505 uppercase tracking-wider">Alergias comunes</span>
+                        <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Alergias comunes</span>
                         <div className="flex flex-wrap gap-1.5">
                           {["Gluten", "Lactosa", "Huevo", "Frutos Secos", "Pescado"].map(tag => {
                             const active = nuevoEspecial.alergias.includes(tag);
@@ -2736,8 +2789,8 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
                                 onClick={() => toggleAlergiaTag(tag)}
                                 className={`text-[10.5px] px-2.5 py-1 rounded-full font-semibold border transition-all ${
                                   active 
-                                    ? "bg-blue-655 border-blue-650 text-white shadow-sm" 
-                                    : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-850 text-slate-650 dark:text-slate-400 hover:border-slate-350"
+                                    ? "bg-blue-600 border-blue-600 text-white shadow-sm" 
+                                    : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300"
                                 }`}
                               >
                                 {tag}
@@ -2748,13 +2801,13 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
                       </div>
 
                       <input 
-                        className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg outline-none text-sm text-slate-855 dark:text-slate-100" 
+                        className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg outline-none text-sm text-slate-800 dark:text-slate-100" 
                         placeholder="Otra alergia o especificación adicional..." 
                         value={nuevoEspecial.nota} 
                         onChange={e => setNuevoEspecial(prev => ({ ...prev, nota: e.target.value }))}
                       />
                       
-                      <label className="flex gap-2 items-center text-xs font-bold text-slate-650 dark:text-slate-400 cursor-pointer bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 w-fit select-none">
+                      <label className="flex gap-2 items-center text-xs font-bold text-slate-600 dark:text-slate-400 cursor-pointer bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 w-fit select-none">
                         <input 
                           type="checkbox" 
                           className="w-4 h-4 accent-green-600 rounded" 
@@ -2768,14 +2821,14 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
                         <button 
                           type="button"
                           onClick={() => { setShowSpecialForm(false); setNuevoEspecial({ nombre: "", dietaBlanda: false, nota: "", alergias: [] }); }} 
-                          className="flex-1 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-850 rounded-lg font-bold text-slate-555 text-xs transition-colors"
+                          className="flex-1 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg font-bold text-slate-500 text-xs transition-colors"
                         >
                           Cancelar
                         </button>
                         <button 
                           type="button"
                           onClick={addManualEspecial} 
-                          className="flex-1 py-2 bg-blue-650 hover:bg-blue-750 text-white rounded-lg font-bold shadow-md shadow-blue-500/10 text-xs transition-all"
+                          className="flex-1 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold shadow-md shadow-blue-500/10 text-xs transition-all"
                         >
                           Añadir Alumno
                         </button>
@@ -2787,10 +2840,10 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
                 {/* SECCIÓN 1: ALÉRGICOS AUSENTES HOY */}
                 <div className="bg-orange-50/20 dark:bg-orange-950/5 p-5 rounded-2xl border border-orange-200/40 dark:border-orange-900/30 space-y-3">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-bold text-orange-850 dark:text-orange-400 flex items-center gap-2 text-xs uppercase tracking-wide">
+                    <h3 className="font-bold text-orange-800 dark:text-orange-400 flex items-center gap-2 text-xs uppercase tracking-wide">
                       <UserX className="w-4 h-4 text-orange-600" /> Alumnos Alérgicos Ausentes Hoy (No preparar ración)
                     </h3>
-                    <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-955 text-orange-700 dark:text-orange-300">
+                    <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300">
                       {rosterAbsentes.length} ausentes
                     </span>
                   </div>
@@ -2847,10 +2900,10 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
                     id="recordarClaseChk" 
                     checked={recordarClase} 
                     onChange={e => setRecordarClase(e.target.checked)} 
-                    className="w-4.5 h-4.5 accent-blue-600 rounded border-slate-305 cursor-pointer"
+                    className="w-4 h-4 accent-blue-600 rounded border-slate-300 cursor-pointer"
                   />
                   <label htmlFor="recordarClaseChk" className="text-xs font-bold text-slate-600 dark:text-slate-400 cursor-pointer flex items-center gap-1">
-                    <Bookmark className="w-3.5 h-3.5 text-blue-505" />
+                    <Bookmark className="w-3.5 h-3.5 text-blue-500" />
                     <span>Recordar esta clase por defecto en este móvil/dispositivo</span>
                   </label>
                 </div>
@@ -2860,7 +2913,7 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
                   <button 
                     type="button" 
                     onClick={() => setShowHistory(!showHistory)} 
-                    className="w-full px-5 py-4 flex justify-between items-center text-left font-bold text-slate-750 dark:text-slate-350 text-xs uppercase tracking-wide hover:bg-slate-50 dark:hover:bg-slate-850/40 transition-colors"
+                    className="w-full px-5 py-4 flex justify-between items-center text-left font-bold text-slate-700 dark:text-slate-300 text-xs uppercase tracking-wide hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
                   >
                     <span className="flex items-center gap-2">
                       <History className="w-4 h-4 text-blue-500" />
@@ -2870,7 +2923,7 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
                   </button>
                   
                   {showHistory && (
-                    <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-955/5 text-xs animate-slide-up">
+                    <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-950/5 text-xs animate-slide-up">
                       {historyLoading ? (
                         <div className="py-8 text-center text-slate-400 animate-pulse">Cargando registros anteriores...</div>
                       ) : classHistory.length === 0 ? (
@@ -2879,7 +2932,7 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
                         <div className="overflow-x-auto">
                           <table className="w-full text-left border-collapse">
                             <thead>
-                              <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-405 font-bold uppercase tracking-wider text-[10px]">
+                              <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-400 font-bold uppercase tracking-wider text-[10px]">
                                 <th className="pb-2">Fecha</th>
                                 <th className="pb-2 text-center">Fijos</th>
                                 <th className="pb-2 text-center">Tickets</th>
@@ -2889,9 +2942,9 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
                             </thead>
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium">
                               {classHistory.map(hist => (
-                                <tr key={hist.id} className="text-slate-705 dark:text-slate-350">
+                                <tr key={hist.id} className="text-slate-700 dark:text-slate-300">
                                   <td className="py-2.5 font-bold text-slate-800 dark:text-slate-200">
-                                    {new Date(hist.fecha).toLocaleDateString("es-ES", { day: 'numeric', month: 'short' })}
+                                    {new Date(hist.fecha + "T12:00:00").toLocaleDateString("es-ES", { day: 'numeric', month: 'short' })}
                                   </td>
                                   <td className="py-2.5 text-center">{hist.fijos}</td>
                                   <td className="py-2.5 text-center">{hist.tickets}</td>
@@ -2912,13 +2965,13 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
                 <div className="pt-5 pb-16 sm:pb-2 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex justify-between items-center mb-4 px-2">
                     <span className="font-bold text-slate-500 dark:text-slate-400 text-sm">{esExcursion ? "Total picnics solicitados:" : "Platos de asistencia total:"}</span>
-                    <span className="text-3xl font-black text-slate-800 dark:text-slate-105">{currentTotal}</span>
+                    <span className="text-3xl font-black text-slate-800 dark:text-slate-100">{currentTotal}</span>
                   </div>
                   
                   <button 
                     onClick={handleSubmit} 
                     disabled={sending} 
-                    className="w-full bg-slate-900 hover:bg-slate-855 dark:bg-blue-650 dark:hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg active:scale-97 transition-all disabled:opacity-75 disabled:cursor-not-allowed flex justify-center items-center gap-2 text-sm uppercase tracking-wider"
+                    className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg active:scale-95 transition-all disabled:opacity-75 disabled:cursor-not-allowed flex justify-center items-center gap-2 text-sm uppercase tracking-wider"
                   >
                     {sending ? <RefreshCw className="animate-spin w-5 h-5"/> : <CheckCircle className="w-5 h-5"/>}
                     {sending ? "Guardando Registro..." : (isEditing ? "Confirmar Modificaciones" : (esExcursion ? "Solicitar Picnics a Cocina" : "Enviar Asistencia a Cocina"))}
@@ -2976,11 +3029,11 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
             <div className="absolute -top-20 -left-20 w-40 h-40 bg-amber-400/20 rounded-full blur-3xl"></div>
             <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-blue-500/15 rounded-full blur-3xl"></div>
             
-            <div className="w-16 h-16 bg-amber-100 dark:bg-amber-955/35 text-amber-600 dark:text-amber-400 rounded-full flex items-center justify-center mx-auto mb-5 shadow-inner border border-amber-200/50 dark:border-amber-900/50">
+            <div className="w-16 h-16 bg-amber-100 dark:bg-amber-950/35 text-amber-600 dark:text-amber-400 rounded-full flex items-center justify-center mx-auto mb-5 shadow-inner border border-amber-200/50 dark:border-amber-900/50">
               <Award className="w-8 h-8 animate-pulse" />
             </div>
             
-            <h3 className="text-2xl font-black text-slate-800 dark:text-slate-105 mb-2 tracking-tight">
+            <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mb-2 tracking-tight">
               {activeEasterEgg.titulo}
             </h3>
             
@@ -2988,16 +3041,16 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast }) {
               {activeEasterEgg.mensaje}
             </p>
             
-            <div className="bg-amber-50/50 dark:bg-amber-955/15 border border-amber-100 dark:border-amber-900/50 p-4.5 rounded-2xl mb-6 text-slate-600 dark:text-slate-300 text-xs leading-relaxed italic relative">
-              <span className="text-4xl text-amber-305 dark:text-amber-800/40 font-serif absolute -top-2 left-2 select-none">“</span>
+            <div className="bg-amber-50/50 dark:bg-amber-950/15 border border-amber-100 dark:border-amber-900/50 p-4.5 rounded-2xl mb-6 text-slate-600 dark:text-slate-300 text-xs leading-relaxed italic relative">
+              <span className="text-4xl text-amber-300 dark:text-amber-800/40 font-serif absolute -top-2 left-2 select-none">“</span>
               <span className="relative z-10">{activeEasterEgg.cita}</span>
-              <span className="text-4xl text-amber-305 dark:text-amber-800/40 font-serif absolute -bottom-6 right-2 select-none">”</span>
+              <span className="text-4xl text-amber-300 dark:text-amber-800/40 font-serif absolute -bottom-6 right-2 select-none">”</span>
             </div>
             
             <button
               type="button"
               onClick={() => setActiveEasterEgg(null)}
-              className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-amber-500/20 active:scale-97 transition-all text-xs uppercase tracking-wider"
+              className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-amber-500/20 active:scale-95 transition-all text-xs uppercase tracking-wider"
             >
               Amén / Continuar
             </button>
@@ -3729,8 +3782,8 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
   };
 
   const renderRow = (r) => (
-    <div key={r.id} className="p-4 hover:bg-slate-50 dark:hover:bg-slate-850/50 transition-colors break-inside-avoid">
-       <div className="flex justify-between font-bold text-slate-800 dark:text-slate-105 mb-2">
+    <div key={r.id} className="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors break-inside-avoid">
+       <div className="flex justify-between font-bold text-slate-800 dark:text-slate-100 mb-2">
          <span className="text-sm">{r.curso} {r.letra}</span>
          <span className="text-xl font-extrabold text-blue-600 dark:text-blue-400">{(r.fijos||0)+(r.tickets||0)}</span>
        </div>
@@ -3756,17 +3809,17 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
             return (
               <>
                 {r.esExcursion && (
-                  <span className="bg-purple-50 dark:bg-purple-955/40 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded-md border border-purple-150/40 dark:border-purple-900/40 print:bg-transparent print:text-black print:border-slate-300 flex items-center gap-1 font-bold">
+                  <span className="bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded-md border border-purple-200/40 dark:border-purple-900/40 print:bg-transparent print:text-black print:border-slate-300 flex items-center gap-1 font-bold">
                     🎒 Excursión ({f} F, {tk} T)
                   </span>
                 )}
                 {cComedor > 0 && (
                   <>
-                    <span className="bg-blue-50 dark:bg-blue-955/40 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-md border border-blue-150/40 dark:border-blue-900/40 print:bg-transparent print:text-black print:border-slate-300">
+                    <span className="bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-md border border-blue-200/40 dark:border-blue-900/40 print:bg-transparent print:text-black print:border-slate-300">
                       🍽️ Menú Estándar: {Math.max(0, cComedor - specialsCount)}
                     </span>
                     {specialsCount > 0 && (
-                      <span className="bg-emerald-50 dark:bg-emerald-955/40 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-md border border-emerald-150/40 dark:border-emerald-900/40 print:bg-transparent print:text-black print:border-slate-300">
+                      <span className="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-md border border-emerald-200/40 dark:border-emerald-900/40 print:bg-transparent print:text-black print:border-slate-300">
                         🥗 Menú Especial: {specialsCount}
                       </span>
                     )}
@@ -3774,7 +3827,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                 )}
                 {cPicnic > 0 && (
                   <>
-                    <span className="bg-purple-50 dark:bg-purple-955/40 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded-md border border-purple-150/40 dark:border-purple-900/40 print:bg-transparent print:text-black print:border-slate-300">
+                    <span className="bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded-md border border-purple-200/40 dark:border-purple-900/40 print:bg-transparent print:text-black print:border-slate-300">
                       🎒 Picnic Estándar: {Math.max(0, cPicnic - specialsCount)}
                     </span>
                     {specialsCount > 0 && (
@@ -3785,7 +3838,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                   </>
                 )}
                 {tk > 0 && !r.esExcursion && (
-                  <span className="bg-amber-50 dark:bg-amber-955/40 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-md border border-amber-150/40 dark:border-amber-900/40 print:bg-transparent print:text-black print:border-slate-300">
+                  <span className="bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-md border border-amber-200/40 dark:border-amber-900/40 print:bg-transparent print:text-black print:border-slate-300">
                     🎫 Tickets: {tk}
                   </span>
                 )}
@@ -3819,7 +3872,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
              if (val <= 0) return null;
              const IconComponent = LucideReact[act.icon] || BookOpen;
              return (
-               <span key={act.id} className="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-md border border-emerald-150/40 dark:border-emerald-900/40 flex gap-1 items-center print:bg-transparent print:text-black">
+               <span key={act.id} className="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-md border border-emerald-200/40 dark:border-emerald-900/40 flex gap-1 items-center print:bg-transparent print:text-black">
                  <IconComponent className="w-3.5 h-3.5"/> {val} {act.nombre}
                </span>
              );
@@ -3827,24 +3880,24 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
        </div>
        
        {r.profesorNombre && (
-          <div className="mt-2.5 text-xs text-blue-800 dark:text-blue-350 font-bold bg-blue-50/50 dark:bg-blue-955/20 p-2.5 rounded-xl border border-blue-100/50 dark:border-blue-950 flex gap-2 items-center print:bg-white print:border-black">
+          <div className="mt-2.5 text-xs text-blue-800 dark:text-blue-300 font-bold bg-blue-50/50 dark:bg-blue-950/20 p-2.5 rounded-xl border border-blue-100/50 dark:border-blue-950 flex gap-2 items-center print:bg-white print:border-black">
              <UserCheck className="w-4 h-4 shrink-0" />
              <span>Profesor/a: {r.profesorNombre}</span>
           </div>
        )}
 
        {r.ausencias && (
-          <div className="mt-2.5 text-xs text-red-705 dark:text-red-350 font-bold bg-red-50/50 dark:bg-red-955/20 p-2.5 rounded-xl border border-red-100/50 dark:border-red-950 flex gap-2 items-start print:bg-white print:border-black print:text-black">
-             <UserX className="w-4 h-4 shrink-0 text-red-555" />
+          <div className="mt-2.5 text-xs text-red-700 dark:text-red-300 font-bold bg-red-50/50 dark:bg-red-950/20 p-2.5 rounded-xl border border-red-100/50 dark:border-red-950 flex gap-2 items-start print:bg-white print:border-black print:text-black">
+             <UserX className="w-4 h-4 shrink-0 text-red-500" />
              <span>Ausentes: {r.ausencias}</span>
           </div>
        )}
 
        {r.especiales?.length > 0 && (
-          <div className="mt-2.5 pl-3 border-l-4 border-emerald-500 bg-emerald-50/20 dark:bg-emerald-955/5 rounded-r-xl py-2 text-xs space-y-1.5 print:bg-white print:border-black">
+          <div className="mt-2.5 pl-3 border-l-4 border-emerald-500 bg-emerald-50/20 dark:bg-emerald-950/5 rounded-r-xl py-2 text-xs space-y-1.5 print:bg-white print:border-black">
             {r.especiales.map((e,i) => (
-              <div key={i} className="text-slate-750 dark:text-slate-300">
-                <strong className="text-emerald-800 dark:text-emerald-400">{e.nombre}</strong>: {e.dietaBlanda ? <span className="bg-emerald-100 dark:bg-emerald-950/50 text-emerald-855 dark:text-emerald-300 px-1 py-0.2 rounded font-bold text-[9px] mr-1 uppercase">Blanda</span> : ""}{e.nota}
+              <div key={i} className="text-slate-700 dark:text-slate-300">
+                <strong className="text-emerald-800 dark:text-emerald-400">{e.nombre}</strong>: {e.dietaBlanda ? <span className="bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 px-1 py-0.2 rounded font-bold text-[9px] mr-1 uppercase">Blanda</span> : ""}{e.nota}
               </div>
             ))}
           </div>
@@ -4229,16 +4282,16 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
 
       {/* Alertas Críticas (Dietas Especiales y Ausentes) - Solo en vista diaria */}
       {activeTab === "daily" && (stats.totalDietas > 0 || stats.totalAusencias > 0) && (
-        <div className="bg-gradient-to-r from-orange-100/60 to-amber-100/60 dark:from-orange-955/20 dark:to-amber-955/20 p-4 rounded-2xl border border-orange-200/50 dark:border-orange-900/30 flex justify-between items-center print:border-black print:bg-white animate-scale-up">
+        <div className="bg-gradient-to-r from-orange-100/60 to-amber-100/60 dark:from-orange-950/20 dark:to-amber-950/20 p-4 rounded-2xl border border-orange-200/50 dark:border-orange-900/30 flex justify-between items-center print:border-black print:bg-white animate-scale-up">
            <div className="flex gap-4">
               {stats.totalDietas > 0 && (
-                <div className="font-bold text-orange-850 dark:text-orange-300 flex gap-2 items-center text-sm">
+                <div className="font-bold text-orange-800 dark:text-orange-300 flex gap-2 items-center text-sm">
                   <Salad className="w-5 h-5 text-orange-600"/> {stats.totalDietas} Dietas Especiales
                 </div>
               )}
               {stats.totalAusencias > 0 && (
-                <div className="font-bold text-red-850 dark:text-red-300 flex gap-2 items-center text-sm">
-                  <AlertTriangle className="w-5 h-5 text-red-655"/> {stats.totalAusencias} Ausencias Especiales
+                <div className="font-bold text-red-800 dark:text-red-300 flex gap-2 items-center text-sm">
+                  <AlertTriangle className="w-5 h-5 text-red-600"/> {stats.totalAusencias} Ausencias Especiales
                 </div>
               )}
            </div>
@@ -4247,22 +4300,22 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
 
       {/* Navegador de fecha e historial */}
       <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800 flex flex-col md:flex-row gap-4 justify-between items-center print:hidden">
-         <div className="flex gap-2 p-0.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-755 rounded-xl w-full md:w-auto">
+         <div className="flex gap-2 p-0.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl w-full md:w-auto">
             <button 
               onClick={() => setActiveTab("daily")} 
-              className={`flex-1 md:flex-none px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${activeTab === "daily" ? "bg-white dark:bg-slate-700 text-slate-850 dark:text-slate-100 shadow-sm" : "text-slate-555 dark:text-slate-400 hover:text-slate-800"}`}
+              className={`flex-1 md:flex-none px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${activeTab === "daily" ? "bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 shadow-sm" : "text-slate-500 dark:text-slate-400 hover:text-slate-800"}`}
             >
               Control Diario
             </button>
             <button 
               onClick={() => setActiveTab("monthly")} 
-              className={`flex-1 md:flex-none px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${activeTab === "monthly" ? "bg-white dark:bg-slate-700 text-slate-850 dark:text-slate-100 shadow-sm" : "text-slate-555 dark:text-slate-400 hover:text-slate-800"}`}
+              className={`flex-1 md:flex-none px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${activeTab === "monthly" ? "bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 shadow-sm" : "text-slate-500 dark:text-slate-400 hover:text-slate-800"}`}
             >
               Resumen Mensual
             </button>
             <button 
               onClick={() => setActiveTab("trends")} 
-              className={`flex-1 md:flex-none px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${activeTab === "trends" ? "bg-white dark:bg-slate-700 text-slate-850 dark:text-slate-100 shadow-sm" : "text-slate-555 dark:text-slate-400 hover:text-slate-800"}`}
+              className={`flex-1 md:flex-none px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${activeTab === "trends" ? "bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 shadow-sm" : "text-slate-500 dark:text-slate-400 hover:text-slate-800"}`}
             >
               Tendencias e Historial
             </button>
@@ -4296,7 +4349,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                   type="month" 
                   value={selectedMonth} 
                   onChange={e => setSelectedMonth(e.target.value)} 
-                  className="font-bold text-slate-705 dark:text-slate-250 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 outline-none cursor-pointer text-xs"
+                  className="font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 outline-none cursor-pointer text-xs"
                 />
               </>
             ) : (
@@ -4395,7 +4448,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
           {/* Tarjetas KPI de resumen mensual */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 print:hidden">
             <div className="glass-panel p-4 rounded-2xl border-l-4 border-l-pink-500 relative overflow-hidden interactive-card text-left">
-              <div className="text-[10px] font-extrabold text-pink-505 tracking-wider uppercase">Días Registrados</div>
+              <div className="text-[10px] font-extrabold text-pink-500 tracking-wider uppercase">Días Registrados</div>
               <div className="text-2xl font-black text-slate-800 dark:text-slate-100 mt-1">
                 {loadingMonthly ? <RefreshCw className="w-5 h-5 animate-spin text-pink-500" /> : monthlyStats.diasComedor}
               </div>
@@ -4405,7 +4458,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
             <div className="glass-panel p-4 rounded-2xl border-l-4 border-l-blue-500 relative overflow-hidden interactive-card text-left">
               <div className="text-[10px] font-extrabold text-blue-500 tracking-wider uppercase">Fijos Acumulados</div>
               <div className="text-2xl font-black text-slate-800 dark:text-slate-100 mt-1">
-                {loadingMonthly ? <RefreshCw className="w-5 h-5 animate-spin text-blue-550" /> : monthlyStats.totalFijos}
+                {loadingMonthly ? <RefreshCw className="w-5 h-5 animate-spin text-blue-500" /> : monthlyStats.totalFijos}
               </div>
               <Users className="absolute -right-4 -bottom-4 w-14 h-14 text-blue-500/10 dark:text-blue-400/5 rotate-12" />
             </div>
@@ -4432,14 +4485,14 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
             <button 
               onClick={handlePrint} 
               disabled={loadingMonthly || monthlyRegistros.length === 0}
-              className="flex-1 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white py-3 rounded-xl font-bold shadow-md transition-all flex justify-center items-center gap-2 active:scale-98 text-xs uppercase tracking-wide disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white py-3 rounded-xl font-bold shadow-md transition-all flex justify-center items-center gap-2 active:scale-95 text-xs uppercase tracking-wide disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Printer className="w-4 h-4"/> Imprimir Reporte Mensual
             </button>
             <button 
               onClick={handleExportMonthlyCSV} 
               disabled={loadingMonthly || monthlyRegistros.length === 0}
-              className="flex-1 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-855 text-blue-650 dark:text-blue-400 border border-slate-200 dark:border-slate-800 py-3 rounded-xl font-bold shadow-sm transition-all flex justify-center items-center gap-2 active:scale-98 text-xs uppercase tracking-wide disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-800 py-3 rounded-xl font-bold shadow-sm transition-all flex justify-center items-center gap-2 active:scale-95 text-xs uppercase tracking-wide disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Download className="w-4 h-4"/> Exportar Excel Mensual (CSV)
             </button>
@@ -4447,11 +4500,11 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
 
           {/* Tabla de Desglose Mensual por Clase */}
           <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200/60 dark:border-slate-800 overflow-hidden print:hidden">
-            <div className="bg-slate-50 dark:bg-slate-850 px-6 py-4 border-b border-slate-150 dark:border-slate-800 flex justify-between items-center">
+            <div className="bg-slate-50 dark:bg-slate-800 px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
               <h3 className="font-bold text-slate-800 dark:text-slate-100 text-sm flex gap-2 items-center">
                 <FileSpreadsheet className="w-4 h-4 text-blue-500"/> Desglose Acumulado por Aula
               </h3>
-              <span className="text-[10px] bg-blue-100 dark:bg-blue-950 text-blue-805 dark:text-blue-300 px-2 py-0.5 rounded-full font-bold">
+              <span className="text-[10px] bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 px-2 py-0.5 rounded-full font-bold">
                 {monthlyStats.classes.length} Aulas
               </span>
             </div>
@@ -4462,14 +4515,14 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                 <span className="text-xs font-semibold">Cargando datos acumulados...</span>
               </div>
             ) : monthlyStats.classes.length === 0 ? (
-              <div className="p-12 text-center text-slate-400 dark:text-slate-505 italic text-xs">
+              <div className="p-12 text-center text-slate-400 dark:text-slate-500 italic text-xs">
                 No hay registros guardados para este mes en la base de datos.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-slate-50/50 dark:bg-slate-855/40 text-slate-500 font-bold border-b border-slate-100 dark:border-slate-800 uppercase tracking-wider text-[10px]">
+                    <tr className="bg-slate-50/50 dark:bg-slate-800/40 text-slate-500 font-bold border-b border-slate-100 dark:border-slate-800 uppercase tracking-wider text-[10px]">
                       <th className="p-4">Clase / Grupo</th>
                       <th className="p-4">Etapa</th>
                       <th className="p-4 text-center">Días Activo</th>
@@ -4481,10 +4534,10 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium">
                     {monthlyStats.classes.map((c, idx) => (
-                      <tr key={idx} className="hover:bg-slate-50/30 dark:hover:bg-slate-855/10 transition-colors">
+                      <tr key={idx} className="hover:bg-slate-50/30 dark:hover:bg-slate-800/10 transition-colors">
                         <td className="p-4 font-bold text-slate-800 dark:text-slate-200">{c.curso} {c.letra}</td>
                         <td className="p-4">
-                          <span className={`px-2 py-0.5 rounded-full text-[9px] font-extrabold ${c.etapa === "Infantil" ? "bg-pink-50 dark:bg-pink-955/20 text-pink-700 dark:text-pink-400" : "bg-blue-50 dark:bg-blue-955/45 text-blue-700 dark:text-blue-400"}`}>
+                          <span className={`px-2 py-0.5 rounded-full text-[9px] font-extrabold ${c.etapa === "Infantil" ? "bg-pink-50 dark:bg-pink-950/20 text-pink-700 dark:text-pink-400" : "bg-blue-50 dark:bg-blue-950/45 text-blue-700 dark:text-blue-400"}`}>
                             {c.etapa}
                           </span>
                         </td>
@@ -4968,7 +5021,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                 <button
                   type="button"
                   onClick={() => setShowClasses(!showClasses)}
-                  className="w-full px-5 py-4 flex justify-between items-center bg-slate-50/70 dark:bg-slate-850 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left print:hidden"
+                  className="w-full px-5 py-4 flex justify-between items-center bg-slate-50/70 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left print:hidden"
                 >
                   <div className="flex items-center gap-2.5">
                     <School className="w-4 h-4 text-blue-600 dark:text-blue-400" />
@@ -4989,73 +5042,73 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                   <div className="p-4 border-t border-slate-100 dark:border-slate-800 animate-fade-in print:border-none print:p-0">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 print:grid-cols-2 print:gap-4">
                       {/* INFANTIL COL */}
-                      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm overflow-hidden h-fit border border-pink-100/50 dark:border-pink-955/30 print:shadow-none print:border-slate-300 print:rounded-lg print-card">
-                        <div className="bg-pink-50/60 dark:bg-pink-950/20 px-4 py-3 border-b border-pink-100 dark:border-pink-955/30 flex flex-col gap-2.5 print:bg-slate-100 print:border-slate-300">
+                      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm overflow-hidden h-fit border border-pink-100/50 dark:border-pink-950/30 print:shadow-none print:border-slate-300 print:rounded-lg print-card">
+                        <div className="bg-pink-50/60 dark:bg-pink-950/20 px-4 py-3 border-b border-pink-100 dark:border-pink-950/30 flex flex-col gap-2.5 print:bg-slate-100 print:border-slate-300">
                           <div className="flex justify-between items-center w-full">
                             <h3 className="font-bold text-pink-700 dark:text-pink-400 text-sm flex gap-2 items-center print:text-black">
                               <Shapes className="w-4 h-4 text-pink-500"/> INFANTIL
                             </h3>
-                            <span className="text-[10px] bg-pink-100 dark:bg-pink-950 text-pink-805 dark:text-pink-300 px-2 py-0.5 rounded-full font-bold">{stats.infantil.length} grupos</span>
+                            <span className="text-[10px] bg-pink-100 dark:bg-pink-950 text-pink-800 dark:text-pink-300 px-2 py-0.5 rounded-full font-bold">{stats.infantil.length} grupos</span>
                           </div>
                           <div className="flex flex-wrap gap-2 text-[10.5px]">
-                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-pink-100/40 dark:border-pink-900/40 font-semibold text-pink-755 dark:text-pink-300 flex items-center gap-1">
+                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-pink-100/40 dark:border-pink-900/40 font-semibold text-pink-700 dark:text-pink-300 flex items-center gap-1">
                               🍽️ Menú Estándar: <strong className="font-bold text-pink-900 dark:text-white">{stats.totInfComedorEstandar}</strong>
                             </span>
-                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-pink-100/40 dark:border-pink-900/40 font-semibold text-pink-755 dark:text-pink-300 flex items-center gap-1">
+                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-pink-100/40 dark:border-pink-900/40 font-semibold text-pink-700 dark:text-pink-300 flex items-center gap-1">
                               🥗 Especial: <strong className="font-bold text-pink-900 dark:text-white">{stats.totInfComedorEspecial}</strong>
                             </span>
-                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-pink-100/40 dark:border-pink-900/40 font-semibold text-purple-755 dark:text-purple-300 flex items-center gap-1">
+                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-pink-100/40 dark:border-pink-900/40 font-semibold text-purple-700 dark:text-purple-300 flex items-center gap-1">
                               🎒 Picnic: <strong className="font-bold text-purple-900 dark:text-white">{stats.totInfPicnic}</strong>
                             </span>
-                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-pink-100/40 dark:border-pink-900/40 font-semibold text-amber-755 dark:text-amber-300 flex items-center gap-1">
+                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-pink-100/40 dark:border-pink-900/40 font-semibold text-amber-700 dark:text-amber-300 flex items-center gap-1">
                               🎫 Tickets: <strong className="font-bold text-amber-900 dark:text-white">{stats.totInfTickets}</strong>
                             </span>
-                            <span className="bg-pink-600 text-white px-2 py-0.5 rounded-md font-bold flex items-center gap-1 print:bg-pink-650 ml-auto">
+                            <span className="bg-pink-600 text-white px-2 py-0.5 rounded-md font-bold flex items-center gap-1 print:bg-pink-600 ml-auto">
                               Total: <strong>{stats.totInf}</strong>
                             </span>
                           </div>
                         </div>
-                        <div className="divide-y divide-pink-50/50 dark:divide-pink-955/10">
+                        <div className="divide-y divide-pink-50/50 dark:divide-pink-950/10">
                           {stats.infantil.length > 0 ? (
                             stats.infantil.map(renderRow)
                           ) : (
-                            <div className="p-8 text-center text-slate-400 dark:text-slate-505 text-xs italic">Sin datos de Infantil hoy.</div>
+                            <div className="p-8 text-center text-slate-400 dark:text-slate-500 text-xs italic">Sin datos de Infantil hoy.</div>
                           )}
                         </div>
                       </div>
 
                       {/* PRIMARIA COL */}
-                      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm overflow-hidden h-fit border border-blue-100/50 dark:border-blue-955/30 print:shadow-none print:border-slate-300 print:rounded-lg print-card">
-                        <div className="bg-blue-50/60 dark:bg-blue-950/20 px-4 py-3 border-b border-blue-100 dark:border-blue-955/30 flex flex-col gap-2.5 print:bg-slate-100 print:border-slate-300">
+                      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm overflow-hidden h-fit border border-blue-100/50 dark:border-blue-950/30 print:shadow-none print:border-slate-300 print:rounded-lg print-card">
+                        <div className="bg-blue-50/60 dark:bg-blue-950/20 px-4 py-3 border-b border-blue-100 dark:border-blue-950/30 flex flex-col gap-2.5 print:bg-slate-100 print:border-slate-300">
                           <div className="flex justify-between items-center w-full">
                             <h3 className="font-bold text-blue-700 dark:text-blue-400 text-sm flex gap-2 items-center print:text-black">
-                              <Backpack className="w-4 h-4 text-blue-550"/> PRIMARIA
+                              <Backpack className="w-4 h-4 text-blue-500"/> PRIMARIA
                             </h3>
-                            <span className="text-[10px] bg-blue-100 dark:bg-blue-950 text-blue-805 dark:text-blue-300 px-2 py-0.5 rounded-full font-bold">{stats.primaria.length} grupos</span>
+                            <span className="text-[10px] bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 px-2 py-0.5 rounded-full font-bold">{stats.primaria.length} grupos</span>
                           </div>
                           <div className="flex flex-wrap gap-2 text-[10.5px]">
-                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-blue-100/40 dark:border-blue-900/40 font-semibold text-blue-755 dark:text-blue-300 flex items-center gap-1">
+                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-blue-100/40 dark:border-blue-900/40 font-semibold text-blue-700 dark:text-blue-300 flex items-center gap-1">
                               🍽️ Menú Estándar: <strong className="font-bold text-blue-900 dark:text-white">{stats.totPriComedorEstandar}</strong>
                             </span>
-                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-blue-100/40 dark:border-blue-900/40 font-semibold text-blue-755 dark:text-blue-300 flex items-center gap-1">
+                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-blue-100/40 dark:border-blue-900/40 font-semibold text-blue-700 dark:text-blue-300 flex items-center gap-1">
                               🥗 Especial: <strong className="font-bold text-blue-900 dark:text-white">{stats.totPriComedorEspecial}</strong>
                             </span>
-                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-blue-100/40 dark:border-blue-900/40 font-semibold text-purple-755 dark:text-purple-300 flex items-center gap-1">
+                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-blue-100/40 dark:border-blue-900/40 font-semibold text-purple-700 dark:text-purple-300 flex items-center gap-1">
                               🎒 Picnic: <strong className="font-bold text-purple-900 dark:text-white">{stats.totPriPicnic}</strong>
                             </span>
-                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-blue-100/40 dark:border-blue-900/40 font-semibold text-amber-755 dark:text-amber-300 flex items-center gap-1">
+                            <span className="bg-white/80 dark:bg-slate-900/80 px-2 py-0.5 rounded-md border border-blue-100/40 dark:border-blue-900/40 font-semibold text-amber-700 dark:text-amber-300 flex items-center gap-1">
                               🎫 Tickets: <strong className="font-bold text-amber-900 dark:text-white">{stats.totPriTickets}</strong>
                             </span>
-                            <span className="bg-blue-600 text-white px-2 py-0.5 rounded-md font-bold flex items-center gap-1 print:bg-blue-650 ml-auto">
+                            <span className="bg-blue-600 text-white px-2 py-0.5 rounded-md font-bold flex items-center gap-1 print:bg-blue-600 ml-auto">
                               Total: <strong>{stats.totPri}</strong>
                             </span>
                           </div>
                         </div>
-                        <div className="divide-y divide-blue-50/50 dark:divide-blue-955/10">
+                        <div className="divide-y divide-blue-50/50 dark:divide-blue-950/10">
                           {stats.primaria.length > 0 ? (
                             stats.primaria.map(renderRow)
                           ) : (
-                            <div className="p-8 text-center text-slate-400 dark:text-slate-505 text-xs italic">Sin datos de Primaria hoy.</div>
+                            <div className="p-8 text-center text-slate-400 dark:text-slate-500 text-xs italic">Sin datos de Primaria hoy.</div>
                           )}
                         </div>
                       </div>
@@ -5069,7 +5122,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                 <button
                   type="button"
                   onClick={() => setShowDietDetail(!showDietDetail)}
-                  className="w-full px-5 py-4 flex justify-between items-center bg-slate-50/70 dark:bg-slate-850 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left print:hidden"
+                  className="w-full px-5 py-4 flex justify-between items-center bg-slate-50/70 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left print:hidden"
                 >
                   <div className="flex items-center gap-2.5">
                     <ClipboardCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -5091,7 +5144,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                     
                     {/* Resumen de Alergias y Dietas Especiales (Totales por tipo diferenciados únicamente por etapa) */}
                     {allergySummary.length > 0 && (
-                      <div className="bg-slate-50/80 dark:bg-slate-850/50 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+                      <div className="bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 space-y-3">
                         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-2 border-b border-slate-200/60 dark:border-slate-800">
                           <div>
                             <h4 className="font-extrabold text-xs text-slate-800 dark:text-slate-100 uppercase tracking-wider flex items-center gap-1.5">
@@ -5140,7 +5193,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
 
                     {/* Matriz de Emplatado por Alergia */}
                     {Object.keys(consolidatedDietGroups).length > 0 && (
-                      <div className="bg-amber-50/40 dark:bg-amber-955/10 border border-amber-200/60 dark:border-amber-900/30 rounded-2xl p-4 space-y-3">
+                      <div className="bg-amber-50/40 dark:bg-amber-950/10 border border-amber-200/60 dark:border-amber-900/30 rounded-2xl p-4 space-y-3">
                         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                           <h4 className="font-extrabold text-xs text-amber-900 dark:text-amber-300 uppercase tracking-wider flex items-center gap-2">
                             <Salad className="w-4 h-4 text-amber-600" /> Matriz de Emplatado: Dietas Confirmadas
@@ -5194,18 +5247,18 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                           <span>Dietas Blandas ({rosterSpecialsList.dietasBlandas.length})</span>
                         </h4>
                         {rosterSpecialsList.dietasBlandas.length === 0 ? (
-                          <div className="py-4 text-center text-slate-400 dark:text-slate-505 italic text-xs">
+                          <div className="py-4 text-center text-slate-400 dark:text-slate-500 italic text-xs">
                             No hay solicitudes de dieta blanda hoy.
                           </div>
                         ) : (
                           <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
                             {rosterSpecialsList.dietasBlandas.map((dbStudent, idx) => (
-                              <div key={`db-${idx}`} className="p-2.5 bg-emerald-50/40 dark:bg-emerald-955/10 border border-emerald-100/50 dark:border-emerald-900/30 rounded-xl flex justify-between items-center text-xs">
+                              <div key={`db-${idx}`} className="p-2.5 bg-emerald-50/40 dark:bg-emerald-950/10 border border-emerald-100/50 dark:border-emerald-900/30 rounded-xl flex justify-between items-center text-xs">
                                 <div>
                                   <span className="font-bold text-emerald-800 dark:text-emerald-400 block">{dbStudent.nombre}</span>
                                   <span className="text-[10px] text-slate-500 dark:text-slate-400">{dbStudent.nota}</span>
                                 </div>
-                                <span className="bg-emerald-100 dark:bg-emerald-950/50 text-emerald-750 dark:text-emerald-305 px-2 py-0.5 rounded text-[9px] uppercase font-bold">
+                                <span className="bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded text-[9px] uppercase font-bold">
                                   {dbStudent.clase}
                                 </span>
                               </div>
@@ -5221,13 +5274,13 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                           <span>Ausentes - No preparar ({rosterSpecialsList.ausentes.length})</span>
                         </h4>
                         {rosterSpecialsList.ausentes.length === 0 ? (
-                          <div className="py-4 text-center text-slate-400 dark:text-slate-505 italic text-xs">
+                          <div className="py-4 text-center text-slate-400 dark:text-slate-500 italic text-xs">
                             No hay ausencias de alumnos especiales hoy.
                           </div>
                         ) : (
                           <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
                             {rosterSpecialsList.ausentes.map((aStudent, idx) => (
-                              <div key={`aus-${idx}`} className="p-2.5 bg-red-50/30 dark:bg-red-955/10 border border-red-100/50 dark:border-red-900/20 rounded-xl flex justify-between items-center text-xs">
+                              <div key={`aus-${idx}`} className="p-2.5 bg-red-50/30 dark:bg-red-950/10 border border-red-100/50 dark:border-red-900/20 rounded-xl flex justify-between items-center text-xs">
                                 <div>
                                   <span className="font-bold text-slate-700 dark:text-slate-300 line-through block">{aStudent.nombre}</span>
                                   <span className="text-[10px] text-slate-400">{aStudent.nota}</span>
@@ -5250,7 +5303,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                 <button
                   type="button"
                   onClick={() => setShowObservations(!showObservations)}
-                  className="w-full px-5 py-4 flex justify-between items-center bg-slate-50/70 dark:bg-slate-855 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left print:hidden"
+                  className="w-full px-5 py-4 flex justify-between items-center bg-slate-50/70 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left print:hidden"
                 >
                   <div className="flex items-center gap-2.5">
                     <Info className="w-4 h-4 text-amber-500" />
@@ -5290,13 +5343,13 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                     </div>
 
                     {rosterSpecialsList.observaciones.length === 0 ? (
-                      <div className="py-6 text-center text-slate-400 dark:text-slate-505 italic text-xs">
+                      <div className="py-6 text-center text-slate-400 dark:text-slate-500 italic text-xs">
                         Sin observaciones o incidencias reportadas hoy por el profesorado.
                       </div>
                     ) : (
                       <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
                         {rosterSpecialsList.observaciones.map((obs, idx) => (
-                          <div key={idx} className="p-3 bg-blue-50/30 dark:bg-blue-955/10 border border-blue-100/50 dark:border-blue-900/20 rounded-xl space-y-1.5 print:bg-white print:border-slate-300">
+                          <div key={idx} className="p-3 bg-blue-50/30 dark:bg-blue-950/10 border border-blue-100/50 dark:border-blue-900/20 rounded-xl space-y-1.5 print:bg-white print:border-slate-300">
                             <div className="flex justify-between items-center text-[10px] font-extrabold text-blue-800 dark:text-blue-400 uppercase tracking-wider">
                               <span>Aula: {obs.clase} ({obs.etapa})</span>
                               <span className="text-slate-400 dark:text-slate-500">{obs.profesor}</span>
@@ -5321,7 +5374,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
           <div className="flex justify-between items-center">
             <div>
               <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base">Tendencias de Asistencia Semanal</h3>
-              <p className="text-xs text-slate-400 dark:text-slate-505">Evolución de platos totales en los últimos 7 días registrados</p>
+              <p className="text-xs text-slate-400 dark:text-slate-500">Evolución de platos totales en los últimos 7 días registrados</p>
             </div>
             {loadingHistory && <RefreshCw className="w-4 h-4 animate-spin text-blue-500" />}
           </div>
@@ -5329,14 +5382,14 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
           {loadingHistory ? (
             <div className="h-64 flex items-center justify-center text-slate-400 animate-pulse text-sm">Compilando datos históricos...</div>
           ) : historyData.length < 2 ? (
-            <div className="h-64 flex flex-col items-center justify-center text-slate-405 text-center gap-2 p-6">
+            <div className="h-64 flex flex-col items-center justify-center text-slate-400 text-center gap-2 p-6">
               <FileSpreadsheet className="w-12 h-12 text-slate-300 dark:text-slate-700" />
               <p className="text-sm">Se necesitan al menos registros de 2 días diferentes para trazar tendencias.</p>
             </div>
           ) : (
             <div className="space-y-4">
               {/* Contenedor del Gráfico SVG */}
-              <div className="relative h-64 w-full bg-slate-50/50 dark:bg-slate-955/20 rounded-xl border border-slate-100 dark:border-slate-850 p-2">
+              <div className="relative h-64 w-full bg-slate-50/50 dark:bg-slate-950/20 rounded-xl border border-slate-100 dark:border-slate-800 p-2">
                 <svg viewBox="0 0 500 240" className="w-full h-full overflow-visible" style={{ fontFamily: 'Outfit' }}>
                   {/* Definición de gradiente de fondo */}
                   <defs>
@@ -5414,20 +5467,20 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
               </div>
               
               {/* Tabla de registros históricos resumidos */}
-              <div className="border border-slate-100 dark:border-slate-850 rounded-xl overflow-hidden text-xs">
-                <div className="grid grid-cols-4 bg-slate-50 dark:bg-slate-855 p-2.5 font-bold text-slate-550 dark:text-slate-400 uppercase tracking-wide">
+              <div className="border border-slate-100 dark:border-slate-800 rounded-xl overflow-hidden text-xs">
+                <div className="grid grid-cols-4 bg-slate-50 dark:bg-slate-800 p-2.5 font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">
                   <span>Fecha</span>
                   <span className="text-center">Infantil</span>
                   <span className="text-center">Primaria</span>
                   <span className="text-center">Total Platos</span>
                 </div>
-                <div className="divide-y divide-slate-100 dark:divide-slate-850">
+                <div className="divide-y divide-slate-100 dark:divide-slate-800">
                   {historyData.map((day, idx) => (
-                    <div key={idx} className="grid grid-cols-4 p-3 hover:bg-slate-50/50 dark:hover:bg-slate-855/20 font-medium">
-                      <span className="text-slate-800 dark:text-slate-205 font-bold">{new Date(day.fecha).toLocaleDateString("es-ES", { day: 'numeric', month: 'short' })}</span>
-                      <span className="text-center text-pink-655 dark:text-pink-400">{day.totInf || 0}</span>
-                      <span className="text-center text-blue-650 dark:text-blue-400">{day.totPri || 0}</span>
-                      <span className="text-center text-slate-900 dark:text-slate-105 font-black">{day.total || 0}</span>
+                    <div key={idx} className="grid grid-cols-4 p-3 hover:bg-slate-50/50 dark:hover:bg-slate-800/20 font-medium">
+                      <span className="text-slate-800 dark:text-slate-200 font-bold">{new Date(day.fecha + "T12:00:00").toLocaleDateString("es-ES", { day: 'numeric', month: 'short' })}</span>
+                      <span className="text-center text-pink-600 dark:text-pink-400">{day.totInf || 0}</span>
+                      <span className="text-center text-blue-600 dark:text-blue-400">{day.totPri || 0}</span>
+                      <span className="text-center text-slate-900 dark:text-slate-100 font-black">{day.total || 0}</span>
                     </div>
                   ))}
                 </div>
@@ -5761,12 +5814,12 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
 
   return (
     <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-md border border-slate-200/60 dark:border-slate-800 overflow-hidden animate-fade-in">
-      <div className="bg-slate-50 dark:bg-slate-850 px-6 py-4 border-b border-slate-150 dark:border-slate-800 flex flex-col sm:flex-row gap-4 justify-between items-center">
+      <div className="bg-slate-50 dark:bg-slate-800 px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-4 justify-between items-center">
         <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base flex gap-2 items-center">
           <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400"/> Panel de Administración y Ajustes
         </h3>
         
-        <div className="flex bg-slate-200 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-250 dark:border-slate-700 w-full sm:w-auto">
+        <div className="flex bg-slate-200 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 w-full sm:w-auto">
           <button 
             type="button"
             onClick={() => setSettingsTab("roster")} 
@@ -5795,14 +5848,14 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
       {settingsTab === "general" && (
         <div className="p-6 space-y-6 text-sm">
           <div className="space-y-2">
-            <label className="block font-bold text-slate-755 dark:text-slate-300">
+            <label className="block font-bold text-slate-700 dark:text-slate-300">
               Límite Máximo del Deslizador (Slider):
             </label>
             <input 
               type="number" 
               value={maxComensales} 
               onChange={e => setMaxComensales(e.target.value)} 
-              className="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-855 border border-slate-200 dark:border-slate-800 rounded-xl outline-none focus:ring-2 focus:ring-blue-150 dark:focus:ring-blue-955 font-medium text-slate-800 dark:text-slate-200"
+              className="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl outline-none focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-950 font-medium text-slate-800 dark:text-slate-200"
               placeholder="35"
               min="5"
               max="100"
@@ -5811,46 +5864,46 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
           </div>
 
           <div className="space-y-2">
-            <label className="block font-bold text-slate-755 dark:text-slate-300">
+            <label className="block font-bold text-slate-700 dark:text-slate-300">
               Letras de las clases (Separadas por comas):
             </label>
             <input 
               type="text" 
               value={letrasInput} 
               onChange={e => setLetrasInput(e.target.value)} 
-              className="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-855 border border-slate-200 dark:border-slate-800 rounded-xl outline-none focus:ring-2 focus:ring-blue-150 dark:focus:ring-blue-950 font-bold tracking-wider text-slate-800 dark:text-slate-200"
+              className="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl outline-none focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-950 font-bold tracking-wider text-slate-800 dark:text-slate-200"
               placeholder="A, B, C"
             />
           </div>
 
           <div className="space-y-2">
-            <label className="block font-bold text-slate-755 dark:text-slate-300">
+            <label className="block font-bold text-slate-700 dark:text-slate-300">
               Cursos de Educación Infantil (Separados por comas):
             </label>
             <input 
               type="text" 
               value={cursosInfantilInput} 
               onChange={e => setCursosInfantilInput(e.target.value)} 
-              className="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-xl outline-none focus:ring-2 focus:ring-blue-150 dark:focus:ring-blue-955 font-medium text-slate-800 dark:text-slate-200"
+              className="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl outline-none focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-950 font-medium text-slate-800 dark:text-slate-200"
               placeholder="1º, 2º, 3º"
             />
           </div>
 
           <div className="space-y-2">
-            <label className="block font-bold text-slate-755 dark:text-slate-300">
+            <label className="block font-bold text-slate-700 dark:text-slate-300">
               Cursos de Educación Primaria (Separados por comas):
             </label>
             <input 
               type="text" 
               value={cursosPrimariaInput} 
               onChange={e => setCursosPrimariaInput(e.target.value)} 
-              className="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-xl outline-none focus:ring-2 focus:ring-blue-150 dark:focus:ring-blue-950 font-medium text-slate-800 dark:text-slate-200"
+              className="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl outline-none focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-950 font-medium text-slate-800 dark:text-slate-200"
               placeholder="1º, 2º, 3º, 4º, 5º, 6º"
             />
           </div>
 
           {/* Enlace al Menú del Mes */}
-          <div className="bg-emerald-50/50 dark:bg-emerald-955/15 border border-emerald-200/80 dark:border-emerald-900/40 p-4 rounded-2xl space-y-3">
+          <div className="bg-emerald-50/50 dark:bg-emerald-950/15 border border-emerald-200/80 dark:border-emerald-900/40 p-4 rounded-2xl space-y-3">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
               <div>
                 <h4 className="font-bold text-slate-800 dark:text-slate-100 text-xs flex items-center gap-2">
@@ -5878,7 +5931,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
           </div>
 
           {/* Acceso a Gestión de Incidencias */}
-          <div className="bg-amber-50/50 dark:bg-amber-955/15 border border-amber-200/80 dark:border-amber-900/40 p-4 rounded-2xl space-y-3">
+          <div className="bg-amber-50/50 dark:bg-amber-950/15 border border-amber-200/80 dark:border-amber-900/40 p-4 rounded-2xl space-y-3">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
               <div>
                 <h4 className="font-bold text-slate-800 dark:text-slate-100 text-xs flex items-center gap-2">
@@ -5908,7 +5961,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
           <button 
             type="button"
             onClick={handleSaveGeneral} 
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow-md transition-all active:scale-98"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow-md transition-all active:scale-95"
           >
             Guardar Ajustes Generales
           </button>
@@ -5918,7 +5971,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
       {settingsTab === "roster" && (
         <div className="p-6 space-y-6 text-sm">
           {/* Tarjeta Explicativa de Patrones */}
-          <div className="bg-indigo-50/70 dark:bg-indigo-955/20 border border-indigo-200/80 dark:border-indigo-900/50 p-4 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-xs">
+          <div className="bg-indigo-50/70 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-900/50 p-4 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-xs">
             <div className="flex items-start gap-3">
               <div className="p-2.5 bg-indigo-600 text-white rounded-xl shrink-0 mt-0.5 shadow-sm">
                 <ShieldCheck className="w-5 h-5" />
@@ -5958,7 +6011,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
               <span className="block text-[10px] font-bold uppercase text-slate-400">Total Alumnos</span>
               <span className="text-lg font-black text-slate-800 dark:text-slate-100">{roster.length}</span>
             </div>
-            <div className="bg-emerald-50/50 dark:bg-emerald-955/20 p-2.5 rounded-xl border border-emerald-200 dark:border-emerald-800">
+            <div className="bg-emerald-50/50 dark:bg-emerald-950/20 p-2.5 rounded-xl border border-emerald-200 dark:border-emerald-800">
               <span className="block text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400">🟢 Fijos</span>
               <span className="text-lg font-black text-emerald-700 dark:text-emerald-300">{fijosCount}</span>
             </div>
@@ -5966,11 +6019,11 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
               <span className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">⚪ No Comedor</span>
               <span className="text-lg font-black text-slate-700 dark:text-slate-200">{noComedorCount}</span>
             </div>
-            <div className="bg-pink-50/50 dark:bg-pink-955/20 p-2.5 rounded-xl border border-pink-200 dark:border-pink-800">
+            <div className="bg-pink-50/50 dark:bg-pink-950/20 p-2.5 rounded-xl border border-pink-200 dark:border-pink-800">
               <span className="block text-[10px] font-bold uppercase text-pink-600 dark:text-pink-400">Infantil</span>
               <span className="text-lg font-black text-pink-700 dark:text-pink-300">{infantilCount}</span>
             </div>
-            <div className="bg-blue-50/50 dark:bg-blue-955/20 p-2.5 rounded-xl border border-blue-200 dark:border-blue-800">
+            <div className="bg-blue-50/50 dark:bg-blue-950/20 p-2.5 rounded-xl border border-blue-200 dark:border-blue-800">
               <span className="block text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">Primaria</span>
               <span className="text-lg font-black text-blue-700 dark:text-blue-300">{primariaCount}</span>
             </div>
@@ -5978,7 +6031,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
 
           {/* Formulario Añadir Estudiante (Desplegable) */}
           {showAddForm && (
-            <div className="bg-slate-50 dark:bg-slate-855/45 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 space-y-3 animate-fade-in">
+            <div className="bg-slate-50 dark:bg-slate-800/45 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 space-y-3 animate-fade-in">
               <h4 className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2 text-sm">
                 <Plus className="w-4 h-4 text-blue-500"/> Añadir Estudiante al Roster de Alergias
               </h4>
@@ -5990,7 +6043,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                     type="text" 
                     value={nuevoAlumno.nombre} 
                     onChange={e => setNuevoAlumno(prev => ({ ...prev, nombre: e.target.value }))}
-                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 rounded-xl outline-none text-slate-800 dark:text-slate-100 font-semibold"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-slate-800 dark:text-slate-100 font-semibold"
                     placeholder="Ej: Sofía García"
                   />
                 </div>
@@ -6001,7 +6054,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                     <select 
                       value={nuevoAlumno.etapa} 
                       onChange={e => setNuevoAlumno(prev => ({ ...prev, etapa: e.target.value }))}
-                      className="w-full px-2 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 rounded-xl outline-none text-slate-850 dark:text-slate-100"
+                      className="w-full px-2 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-slate-800 dark:text-slate-100"
                     >
                       <option value="Infantil">Infantil</option>
                       <option value="Primaria">Primaria</option>
@@ -6012,7 +6065,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                     <select 
                       value={nuevoAlumno.curso} 
                       onChange={e => setNuevoAlumno(prev => ({ ...prev, curso: e.target.value }))}
-                      className="w-full px-2 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 rounded-xl outline-none text-slate-855 dark:text-slate-100"
+                      className="w-full px-2 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-slate-800 dark:text-slate-100"
                     >
                       {cursosFormInput.map(c => <option key={c} value={c}>{c}</option>)}
                     </select>
@@ -6022,7 +6075,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                     <select 
                       value={nuevoAlumno.letra} 
                       onChange={e => setNuevoAlumno(prev => ({ ...prev, letra: e.target.value }))}
-                      className="w-full px-2 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 rounded-xl outline-none text-slate-855 dark:text-slate-100"
+                      className="w-full px-2 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-slate-800 dark:text-slate-100"
                     >
                       {settings.letras.map(l => <option key={l} value={l}>{l}</option>)}
                     </select>
@@ -6043,7 +6096,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                         className={`text-[10.5px] px-2.5 py-1 rounded-full font-semibold border transition-all ${
                           active 
                             ? "bg-blue-600 border-blue-600 text-white shadow-sm" 
-                            : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-405 hover:border-slate-350"
+                            : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300"
                         }`}
                       >
                         {tag}
@@ -6061,7 +6114,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                     placeholder="Detalle de alergia..." 
                     value={nuevoAlumno.nota}
                     onChange={e => setNuevoAlumno(prev => ({ ...prev, nota: e.target.value }))}
-                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 rounded-xl outline-none text-slate-800 dark:text-slate-100 text-xs"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-slate-800 dark:text-slate-100 text-xs"
                   />
                 </div>
 
@@ -6072,7 +6125,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                     placeholder="Ej: 612345678" 
                     value={nuevoAlumno.telefono || ""}
                     onChange={e => setNuevoAlumno(prev => ({ ...prev, telefono: e.target.value }))}
-                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 rounded-xl outline-none text-slate-800 dark:text-slate-100 text-xs"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-slate-800 dark:text-slate-100 text-xs"
                   />
                 </div>
 
@@ -6081,7 +6134,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                   <select 
                     value={nuevoAlumno.tipoHabitual || "no_comedor"} 
                     onChange={e => setNuevoAlumno(prev => ({ ...prev, tipoHabitual: e.target.value }))}
-                    className="w-full px-2.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 rounded-xl outline-none text-slate-800 dark:text-slate-100 text-xs font-bold cursor-pointer"
+                    className="w-full px-2.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-slate-800 dark:text-slate-100 text-xs font-bold cursor-pointer"
                   >
                     <option value="fijo">🟢 Suele quedarse (Fijo - En comedor por defecto)</option>
                     <option value="no_comedor">⚪ No suele quedarse (En falta por defecto)</option>
@@ -6097,7 +6150,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                     placeholder="Ej: Adrenalina autoinyectable en secretaría..." 
                     value={nuevoAlumno.medicacion || ""}
                     onChange={e => setNuevoAlumno(prev => ({ ...prev, medicacion: e.target.value }))}
-                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 rounded-xl outline-none text-slate-800 dark:text-slate-100 text-xs"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-slate-800 dark:text-slate-100 text-xs"
                   />
                 </div>
 
@@ -6108,13 +6161,13 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                     placeholder="Ej: Cuidado estricto con trazas de huevo..." 
                     value={nuevoAlumno.indicaciones || ""}
                     onChange={e => setNuevoAlumno(prev => ({ ...prev, indicaciones: e.target.value }))}
-                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 rounded-xl outline-none text-slate-800 dark:text-slate-100 text-xs"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-slate-800 dark:text-slate-100 text-xs"
                   />
                 </div>
               </div>
 
               <div className="pt-2 flex items-center justify-between">
-                <label className="flex gap-2 items-center text-xs font-bold text-slate-650 dark:text-slate-400 cursor-pointer bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-755 select-none">
+                <label className="flex gap-2 items-center text-xs font-bold text-slate-600 dark:text-slate-400 cursor-pointer bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 select-none">
                   <input 
                     type="checkbox" 
                     className="w-4 h-4 accent-green-600 rounded" 
@@ -6145,7 +6198,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
           )}
 
           {/* Búsqueda y Filtros de Alumnos */}
-          <div className="bg-slate-50 dark:bg-slate-850 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-800 space-y-2">
+          <div className="bg-slate-50 dark:bg-slate-800 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-800 space-y-2">
             <div className="flex flex-col sm:flex-row gap-2 items-center justify-between">
               <div className="relative w-full sm:w-80">
                 <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
@@ -6165,7 +6218,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
 
               <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
                 {/* Filtro Etapa */}
-                <div className="flex bg-slate-200/80 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-250 dark:border-slate-700 text-[11px] font-bold">
+                <div className="flex bg-slate-200/80 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-bold">
                   <button
                     type="button"
                     onClick={() => setFilterEtapa("all")}
@@ -6190,7 +6243,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                 </div>
 
                 {/* Filtro Patrón */}
-                <div className="flex bg-slate-200/80 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-250 dark:border-slate-700 text-[11px] font-bold">
+                <div className="flex bg-slate-200/80 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-bold">
                   <button
                     type="button"
                     onClick={() => setFilterPatron("all")}
@@ -6332,7 +6385,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                     />
                   </div>
 
-                  <label className="flex gap-2 items-center text-xs font-bold text-slate-650 dark:text-slate-400 cursor-pointer bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border">
+                  <label className="flex gap-2 items-center text-xs font-bold text-slate-600 dark:text-slate-400 cursor-pointer bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border">
                     <input 
                       type="checkbox" 
                       className="w-4 h-4 accent-green-600 rounded" 
@@ -6374,7 +6427,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                   <button
                     type="button"
                     onClick={() => handleBulkUpdateFrecuencia("fijo")}
-                    className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-955/20 dark:hover:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold rounded-lg transition-colors border border-emerald-200 dark:border-emerald-800 flex items-center gap-1"
+                    className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/20 dark:hover:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold rounded-lg transition-colors border border-emerald-200 dark:border-emerald-800 flex items-center gap-1"
                   >
                     <span>Fijos Todos</span>
                   </button>
@@ -6390,22 +6443,22 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
             </div>
             
             {filteredRoster.length === 0 ? (
-              <div className="p-8 text-center text-slate-400 italic bg-slate-50 dark:bg-slate-850 rounded-2xl border border-slate-200/60 dark:border-slate-800">
+              <div className="p-8 text-center text-slate-400 italic bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200/60 dark:border-slate-800">
                 {roster.length === 0 ? "No hay alumnos alérgicos registrados. Añade uno con el formulario superior." : "No se han encontrado alumnos con los filtros o término de búsqueda actual."}
               </div>
             ) : (
-              <div className="border border-slate-150 dark:border-slate-800 rounded-2xl overflow-hidden bg-white dark:bg-slate-900">
+              <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden bg-white dark:bg-slate-900">
                 <div className="divide-y divide-slate-100 dark:divide-slate-800">
                   {filteredRoster.map(student => (
-                    <div key={student.id} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-slate-50/50 dark:hover:bg-slate-850/20 transition-colors gap-3">
+                    <div key={student.id} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors gap-3">
                       <div className="flex-1 min-w-0">
                         <div className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2 flex-wrap">
                           <span className="text-sm">{student.nombre}</span>
-                          <span className={`text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-md ${student.etapa === 'Infantil' ? 'bg-pink-100 text-pink-700 dark:bg-pink-955/40 dark:text-pink-400' : 'bg-blue-100 text-blue-755 dark:bg-blue-955/40 dark:text-blue-400'}`}>
+                          <span className={`text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-md ${student.etapa === 'Infantil' ? 'bg-pink-100 text-pink-700 dark:bg-pink-950/40 dark:text-pink-400' : 'bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400'}`}>
                             {student.etapa} {student.curso}-{student.letra}
                           </span>
                           {student.dietaBlanda && (
-                            <span className="bg-emerald-100 dark:bg-emerald-950 text-emerald-855 dark:text-emerald-300 px-1.5 py-0.5 rounded text-[9px] uppercase font-black">Blanda</span>
+                            <span className="bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.5 rounded text-[9px] uppercase font-black">Blanda</span>
                           )}
 
                           {/* Botón de Alternar Patrón Directo */}
@@ -6464,7 +6517,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                         <button 
                           type="button"
                           onClick={() => handleDeleteAlumnoRoster(student.id)}
-                          className="p-1.5 hover:bg-red-50 dark:hover:bg-red-950/20 text-slate-400 hover:text-red-650 rounded-lg transition-colors"
+                          className="p-1.5 hover:bg-red-50 dark:hover:bg-red-950/20 text-slate-400 hover:text-red-600 rounded-lg transition-colors"
                           title="Eliminar de la Base de Datos"
                           aria-label={`Eliminar a ${student.nombre}`}
                         >
@@ -6484,8 +6537,8 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
         /* PANEL GESTIÓN ACTIVIDADES EXTRA */
         <div className="p-6 space-y-6 text-sm">
           {/* Formulario Añadir/Editar Actividad Extra */}
-          <div className="bg-slate-50 dark:bg-slate-855/40 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 space-y-4">
-            <h4 className="font-bold text-slate-800 dark:text-slate-205 flex items-center gap-2 text-sm">
+          <div className="bg-slate-50 dark:bg-slate-800/40 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 space-y-4">
+            <h4 className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2 text-sm">
               {editingActivity ? <Edit3 className="w-4 h-4 text-blue-500"/> : <Plus className="w-4 h-4 text-blue-500"/>}
               <span>{editingActivity ? `Editar Actividad: ${editingActivity.nombre}` : "Crear Nueva Actividad Extra"}</span>
             </h4>
@@ -6497,7 +6550,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                   type="text" 
                   value={formActivityNombre} 
                   onChange={e => setFormActivityNombre(e.target.value)}
-                  className="w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 rounded-xl outline-none text-slate-800 dark:text-slate-100 font-bold"
+                  className="w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-slate-800 dark:text-slate-100 font-bold"
                   placeholder="Ej: Ajedrez, Teatro"
                 />
               </div>
@@ -6510,7 +6563,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                     setFormActivityEtapa(e.target.value);
                     setFormActivitySchedule({}); // Resetear schedule al cambiar etapa
                   }}
-                  className="w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 rounded-xl outline-none text-slate-855 dark:text-slate-100"
+                  className="w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-slate-800 dark:text-slate-100"
                 >
                   <option value="Infantil">Infantil</option>
                   <option value="Primaria">Primaria</option>
@@ -6522,7 +6575,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                 <select 
                   value={formActivityIcon} 
                   onChange={e => setFormActivityIcon(e.target.value)}
-                  className="w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-755 rounded-xl outline-none text-slate-855 dark:text-slate-100"
+                  className="w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl outline-none text-slate-800 dark:text-slate-100"
                 >
                   <option value="BookOpen">📖 Libro Abierto (Catequesis)</option>
                   <option value="Bot">🤖 Robot (Robótica)</option>
@@ -6536,7 +6589,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
             </div>
 
             {/* Selector de Días por Curso */}
-            <div className="space-y-2 border-t border-slate-150 dark:border-slate-800 pt-3">
+            <div className="space-y-2 border-t border-slate-200 dark:border-slate-800 pt-3">
               <span className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Planificación de Días por Curso</span>
               <p className="text-[10px] text-slate-400">Selecciona los días de la semana en los que esta actividad se imparte para cada curso.</p>
               
@@ -6544,8 +6597,8 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                 {(formActivityEtapa === "Infantil" ? settings.cursosInfantil : settings.cursosPrimaria).map(curso => {
                   const selectedDays = formActivitySchedule[curso] || [];
                   return (
-                    <div key={curso} className="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-150 dark:border-slate-800 space-y-2">
-                      <span className="font-bold text-slate-705 dark:text-slate-200 text-xs block">{curso} {formActivityEtapa}</span>
+                    <div key={curso} className="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
+                      <span className="font-bold text-slate-700 dark:text-slate-200 text-xs block">{curso} {formActivityEtapa}</span>
                       <div className="flex gap-1 justify-between">
                         {[
                           { val: 1, label: "L" },
@@ -6562,8 +6615,8 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                               onClick={() => handleToggleDay(curso, day.val)}
                               className={`w-7 h-7 rounded-lg text-xs font-black border transition-all ${
                                 active
-                                  ? "bg-blue-650 border-blue-650 text-white shadow-sm"
-                                  : "bg-slate-55/60 dark:bg-slate-855 border-slate-100 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:border-slate-350"
+                                  ? "bg-blue-600 border-blue-600 text-white shadow-sm"
+                                  : "bg-slate-50/60 dark:bg-slate-800 border-slate-100 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:border-slate-300"
                               }`}
                             >
                               {day.label}
@@ -6588,7 +6641,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                     setFormActivityIcon("BookOpen");
                     setFormActivitySchedule({});
                   }}
-                  className="flex-1 py-2.5 bg-slate-200 hover:bg-slate-350 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold rounded-xl transition-all text-xs uppercase tracking-wide"
+                  className="flex-1 py-2.5 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold rounded-xl transition-all text-xs uppercase tracking-wide"
                 >
                   Cancelar Edición
                 </button>
@@ -6596,7 +6649,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
               <button
                 type="button"
                 onClick={handleSaveActivity}
-                className="flex-1 py-2.5 bg-blue-650 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition-all text-xs uppercase tracking-wide"
+                className="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition-all text-xs uppercase tracking-wide"
               >
                 {editingActivity ? "Guardar Cambios de Actividad" : "Crear Nueva Actividad"}
               </button>
@@ -6605,24 +6658,24 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
 
           {/* Listado de Actividades Registradas */}
           <div className="space-y-3">
-            <span className="block text-xs font-bold text-slate-400 dark:text-slate-505 uppercase tracking-wider">Actividades Registradas ({(settings.actividades || []).length})</span>
+            <span className="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Actividades Registradas ({(settings.actividades || []).length})</span>
             
             {(settings.actividades || []).length === 0 ? (
-              <div className="p-8 text-center text-slate-405 italic">No hay actividades extra configuradas. Crea una con el formulario de arriba.</div>
+              <div className="p-8 text-center text-slate-400 italic">No hay actividades extra configuradas. Crea una con el formulario de arriba.</div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {(settings.actividades || []).map(act => {
                   const IconComp = LucideReact[act.icon] || BookOpen;
                   return (
-                    <div key={act.id} className="bg-slate-50/40 dark:bg-slate-855/20 border border-slate-200/60 dark:border-slate-800 p-4 rounded-2xl flex justify-between items-start interactive-card text-left">
+                    <div key={act.id} className="bg-slate-50/40 dark:bg-slate-800/20 border border-slate-200/60 dark:border-slate-800 p-4 rounded-2xl flex justify-between items-start interactive-card text-left">
                       <div className="space-y-1.5 text-xs text-left w-full">
                         <div className="flex items-center gap-2">
-                          <span className="p-2 bg-blue-50 dark:bg-blue-950/40 text-blue-650 dark:text-blue-400 rounded-xl">
+                          <span className="p-2 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-xl">
                             <IconComp className="w-4 h-4"/>
                           </span>
                           <div>
-                            <h5 className="font-bold text-slate-805 dark:text-slate-100 text-sm">{act.nombre}</h5>
-                            <span className="text-[9px] bg-blue-100 dark:bg-blue-955 text-blue-755 dark:text-blue-400 px-2 py-0.2 rounded font-extrabold uppercase">{act.etapa}</span>
+                            <h5 className="font-bold text-slate-800 dark:text-slate-100 text-sm">{act.nombre}</h5>
+                            <span className="text-[9px] bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-400 px-2 py-0.2 rounded font-extrabold uppercase">{act.etapa}</span>
                           </div>
                         </div>
                         
@@ -6638,7 +6691,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                               return "";
                             }).join(", ");
                             return (
-                              <div key={curso} className="text-slate-605 dark:text-slate-350">
+                              <div key={curso} className="text-slate-600 dark:text-slate-300">
                                 <strong>{curso}</strong>: {dayLabels}
                               </div>
                             );
@@ -6656,7 +6709,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                             setFormActivityIcon(act.icon);
                             setFormActivitySchedule(act.schedule || {});
                           }}
-                          className="p-2 hover:bg-blue-50 dark:hover:bg-blue-950/30 text-slate-405 hover:text-blue-655 rounded-xl transition-colors"
+                          className="p-2 hover:bg-blue-50 dark:hover:bg-blue-950/30 text-slate-400 hover:text-blue-600 rounded-xl transition-colors"
                           title="Editar Actividad"
                         >
                           <Edit3 className="w-4 h-4"/>
@@ -6664,7 +6717,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                         <button
                           type="button"
                           onClick={() => handleDeleteActivity(act.id)}
-                          className="p-2 hover:bg-red-55/10 dark:hover:bg-red-950/20 text-slate-405 hover:text-red-650 rounded-xl transition-colors"
+                          className="p-2 hover:bg-red-50/10 dark:hover:bg-red-950/20 text-slate-400 hover:text-red-600 rounded-xl transition-colors"
                           title="Eliminar Actividad"
                         >
                           <Trash2 className="w-4 h-4"/>
