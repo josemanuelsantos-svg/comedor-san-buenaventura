@@ -4,8 +4,8 @@
   "description": "Aplicación de gestión de comensales para el comedor escolar del Colegio San Buenaventura.",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#4f46e5",
+  "background_color": "#f4f7fb",
+  "theme_color": "#1e3a8a",
   "orientation": "portrait",
   "icons": [
     {

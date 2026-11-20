@@ -44,7 +44,7 @@ try:
   
   <!-- PWA Soporte -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#4f46e5">
+  <meta name="theme-color" content="#1e3a8a">
   
   <!-- Apple Web App Metas -->
   <meta name="apple-mobile-web-app-capable" content="yes">

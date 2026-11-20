@@ -22,7 +22,7 @@ const {
   Settings, Download, Moon, Sun, FileSpreadsheet, Eye, ClipboardCheck, ChevronRight,
   Bookmark, ChevronDown, ChevronUp, RotateCcw, Award, Activity, Music, Smile,
   Baby, GraduationCap, Check, Send, Zap, ShieldAlert, Sparkles, ExternalLink,
-  Search, Filter
+  Search, Filter, Copy, Maximize2, Minimize2, Monitor
 } = LucideReact;
 
 // --- CONFIGURACIÓN DE FIREBASE ---
@@ -125,6 +125,48 @@ const getLocalISODate = (d = new Date()) => {
   const mm = String(d.getMonth() + 1).padStart(2, '0');
   const dd = String(d.getDate()).padStart(2, '0');
   return `${yyyy}-${mm}-${dd}`;
+};
+
+// Convertir enlace de Google Drive (/view) a visor embebido (/preview)
+const getDrivePreviewUrl = (url) => {
+  if (!url) return "";
+  const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  if (match && match[1]) {
+    return `https://drive.google.com/file/d/${match[1]}/preview`;
+  }
+  return url;
+};
+
+// Feedback háptico sutil en dispositivos móviles compatibles
+const triggerHaptic = (pattern = 10) => {
+  try {
+    if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+      navigator.vibrate(pattern);
+    }
+  } catch (e) {}
+};
+
+// Copiar texto al portapapeles con fallback compatible
+const copyTextToClipboard = async (text) => {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    return true;
+  } catch (e) {
+    return false;
+  }
 };
 
 // Helper desacoplado para detectar Easter Eggs Bíblicos
@@ -316,6 +358,8 @@ export default function App() {
   const [loadingData, setLoadingData] = useState(false);
   const [dataError, setDataError] = useState(null);
   const [showHelp, setShowHelp] = useState(false);
+  const [showMenuModal, setShowMenuModal] = useState(false);
+  const [pendingClassTarget, setPendingClassTarget] = useState(null);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   
   // Toasts Notificaciones
@@ -488,17 +532,15 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 font-bold text-[10px] shrink-0">
-            <a 
-              href={appSettings?.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing"} 
-              target="_blank" 
-              rel="noopener noreferrer" 
+            <button
+              type="button"
+              onClick={() => setShowMenuModal(true)}
               className="text-white hover:text-white transition-all flex items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 px-3 py-1 rounded-full border border-emerald-300/40 shadow-sm shadow-emerald-950/40 active:scale-95 font-black text-[11px]"
-              title="Abrir Menú del Mes en Google Drive"
+              title="Ver Menú del Mes"
             >
               <UtensilsCrossed className="w-3.5 h-3.5 text-emerald-200" />
               <span>Menú del Mes</span>
-              <ExternalLink className="w-2.5 h-2.5 opacity-90 hidden sm:inline" />
-            </a>
+            </button>
             <a 
               href={appSettings?.incidenciasUrl || "https://comedorcsb-incidencias.vercel.app/"} 
               target="_blank" 
@@ -555,8 +597,8 @@ export default function App() {
               {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-blue-600" />}
             </button>
 
-            {/* Selector Directo de Vistas (1-tap, Mobile-First, sin contraseña) */}
-            <div className="flex border border-slate-200/80 dark:border-slate-800 p-1 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 shadow-inner">
+            {/* Selector Directo de Vistas en Tablet/PC (en móvil pasa a barra inferior nativa) */}
+            <div className="hidden sm:flex border border-slate-200/80 dark:border-slate-800 p-1 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 shadow-inner">
               <button 
                 onClick={() => { setView("teacher"); }} 
                 className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all ${view === "teacher" ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20" : "text-slate-600 dark:text-slate-400 hover:text-slate-900"}`}
@@ -639,8 +681,58 @@ export default function App() {
         </div>
       )}
 
+      {/* Modal Visor Rápido del Menú del Mes */}
+      {showMenuModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/70 backdrop-blur-sm animate-fade-in print:hidden"
+          onClick={() => setShowMenuModal(false)}
+        >
+          <div
+            className="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full h-[86vh] flex flex-col shadow-2xl border border-slate-200/80 dark:border-slate-700 overflow-hidden animate-scale-up"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <UtensilsCrossed className="w-5 h-5 text-emerald-100 shrink-0" />
+                <div className="text-left min-w-0">
+                  <h3 className="font-black text-sm sm:text-base leading-tight truncate">Menú Escolar del Mes</h3>
+                  <span className="text-[10px] text-emerald-100/90 font-semibold block">Colegio San Buenaventura • Vista rápida</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href={appSettings?.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 bg-white/20 hover:bg-white/30 text-white rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition-all active:scale-95 border border-white/25"
+                >
+                  <span>Abrir en Drive</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowMenuModal(false)}
+                  className="p-2 hover:bg-white/20 rounded-xl transition-colors text-white"
+                  aria-label="Cerrar visor de menú"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 bg-slate-100 dark:bg-slate-950 relative">
+              <iframe
+                src={getDrivePreviewUrl(appSettings?.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing")}
+                className="w-full h-full border-0"
+                title="Visor del Menú Escolar del Mes"
+                allow="autoplay"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Contenido Principal */}
-      <main className="max-w-4xl mx-auto p-3 sm:p-4 print:p-0 print:max-w-none">
+      <main className="max-w-4xl mx-auto p-3 sm:p-4 pb-24 sm:pb-8 print:p-0 print:max-w-none">
         <ErrorBoundary>
           {view === "teacher" && (
             <TeacherView 
@@ -650,6 +742,9 @@ export default function App() {
               appSettings={appSettings}
               showToast={showToast}
               isOnline={isOnline}
+              onOpenMenu={() => setShowMenuModal(true)}
+              pendingClassTarget={pendingClassTarget}
+              clearPendingClassTarget={() => setPendingClassTarget(null)}
             />
           )}
           {view === "admin" && (
@@ -669,6 +764,11 @@ export default function App() {
               currentUser={currentUser}
               setView={setView}
               setSettingsInitialTab={setSettingsInitialTab}
+              onOpenMenu={() => setShowMenuModal(true)}
+              onJumpToClass={(target) => {
+                setPendingClassTarget(target);
+                setView("teacher");
+              }}
             />
           )}
           {view === "settings" && (
@@ -686,7 +786,7 @@ export default function App() {
       </main>
 
       {/* Pie de Página Institucional */}
-      <footer className="max-w-4xl mx-auto px-4 pt-6 pb-8 text-center print:hidden">
+      <footer className="max-w-4xl mx-auto px-4 pt-4 pb-24 sm:pb-8 text-center print:hidden">
         <div className="inline-flex flex-col items-center gap-1.5 px-5 py-3 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60 backdrop-blur-sm shadow-xs">
           <div className="flex items-center gap-2 text-xs font-extrabold text-slate-700 dark:text-slate-300">
             <img src="https://i.ibb.co/YvMv3Qx/Logo-sin-fondo.png" alt="Escudo SB" className="w-5 h-5 object-contain" />
@@ -697,24 +797,87 @@ export default function App() {
           </p>
         </div>
       </footer>
+
+      {/* Barra de Navegación Inferior Nativa para Móviles (< 640px) */}
+      <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] pb-safe-bottom print:hidden" aria-label="Navegación principal móvil">
+        <div className="grid grid-cols-4 gap-1 px-2 pt-1.5 pb-1">
+          <button
+            type="button"
+            onClick={() => { triggerHaptic(8); setView("teacher"); }}
+            className={`flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all active:scale-95 ${
+              view === "teacher"
+                ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 font-black"
+                : "text-slate-500 dark:text-slate-400 font-bold"
+            }`}
+          >
+            <Users className="w-5 h-5" />
+            <span className="text-[10px] mt-0.5">Profesor</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              triggerHaptic(8);
+              setSelectedDate(getLocalISODate());
+              setView("admin");
+            }}
+            className={`flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all active:scale-95 ${
+              view === "admin"
+                ? "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 font-black"
+                : "text-slate-500 dark:text-slate-400 font-bold"
+            }`}
+          >
+            <ChefHat className="w-5 h-5" />
+            <span className="text-[10px] mt-0.5">Cocina</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => { triggerHaptic(8); setShowMenuModal(true); }}
+            className={`flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all active:scale-95 ${
+              showMenuModal
+                ? "text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/50 font-black"
+                : "text-emerald-700 dark:text-emerald-400 font-bold"
+            }`}
+          >
+            <UtensilsCrossed className="w-5 h-5" />
+            <span className="text-[10px] mt-0.5">Menú</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              triggerHaptic(8);
+              setSettingsInitialTab("roster");
+              setView("settings");
+            }}
+            className={`flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all active:scale-95 ${
+              view === "settings"
+                ? "text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 font-black"
+                : "text-slate-500 dark:text-slate-400 font-bold"
+            }`}
+          >
+            <ShieldCheck className="w-5 h-5" />
+            <span className="text-[10px] mt-0.5">Admin</span>
+          </button>
+        </div>
+      </nav>
     </div>
   );
 }
 
 // VISTA PROFESOR: Formulario paso a paso
-function TeacherView({ db, user, registrosHoy, appSettings, showToast, isOnline = true }) {
+function TeacherView({ db, user, registrosHoy, appSettings, showToast, isOnline = true, onOpenMenu, pendingClassTarget, clearPendingClassTarget }) {
   // Configuración clase por defecto (Productividad Profesor 1)
   const defaultClass = useMemo(() => {
     const saved = localStorage.getItem("comedor_default_class");
     return saved ? JSON.parse(saved) : null;
   }, []);
 
-  const [step, setStep] = useState(defaultClass ? 3 : 1);
+  const [step, setStep] = useState(pendingClassTarget ? 3 : (defaultClass ? 3 : 1));
   const [formData, setFormData] = useState(() => {
+    const initTarget = pendingClassTarget || defaultClass;
     const initialData = { 
-      etapa: defaultClass ? defaultClass.etapa : "", 
-      curso: defaultClass ? defaultClass.curso : "", 
-      letra: defaultClass ? defaultClass.letra : "", 
+      etapa: initTarget ? initTarget.etapa : "", 
+      curso: initTarget ? initTarget.curso : "", 
+      letra: initTarget ? initTarget.letra : "", 
       fijos: 0, tickets: 0, 
       ausencias: "",
       profesorNombre: "",
@@ -727,6 +890,26 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast, isOnline 
   });
 
   const [recordarClase, setRecordarClase] = useState(!!defaultClass);
+  const [pendingAnomalyConfirm, setPendingAnomalyConfirm] = useState(null);
+
+  // Salto directo desde "Aulas Pendientes" en Cocina
+  useEffect(() => {
+    if (pendingClassTarget && pendingClassTarget.etapa && pendingClassTarget.curso && pendingClassTarget.letra) {
+      setCompleted(false);
+      setIsEditing(false);
+      setPendingAnomalyConfirm(null);
+      setFormData(prev => ({
+        ...prev,
+        etapa: pendingClassTarget.etapa,
+        curso: pendingClassTarget.curso,
+        letra: pendingClassTarget.letra,
+        fijos: 0,
+        tickets: 0
+      }));
+      setStep(3);
+      if (clearPendingClassTarget) clearPendingClassTarget();
+    }
+  }, [pendingClassTarget]);
 
   // Roster de Alumnos de esta clase (Mejora 1)
   const [rosterAlumnos, setRosterAlumnos] = useState([]);
@@ -768,14 +951,17 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast, isOnline 
     return `last_sub_${formData.etapa}_${formData.curso}_${formData.letra}`;
   }, [formData.etapa, formData.curso, formData.letra]);
 
-  const hasLastSub = useMemo(() => {
-    if (!lastSubKey) return false;
+  const lastSubData = useMemo(() => {
+    if (!lastSubKey) return null;
     try {
-      return !!localStorage.getItem(lastSubKey);
+      const raw = localStorage.getItem(lastSubKey);
+      return raw ? JSON.parse(raw) : null;
     } catch (e) {
-      return false;
+      return null;
     }
   }, [lastSubKey]);
+
+  const hasLastSub = !!lastSubData;
 
   // Reiniciar estado de asistencia al cambiar de clase y auto-asignar robótica si aplica
   useEffect(() => {
@@ -968,12 +1154,14 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast, isOnline 
     setFormData(prev => ({ ...prev, [field]: num }));
   };
 
-  // Incrementar/decrementar manejador seguro
+  // Incrementar/decrementar manejador seguro con feedback háptico
   const adjustValue = (field, delta) => {
     const currentValue = Number(formData[field]) || 0;
     let newValue = currentValue + delta;
     if (newValue < 0) newValue = 0;
     if (newValue > appSettings.maxComensales) newValue = appSettings.maxComensales;
+    triggerHaptic(10);
+    setPendingAnomalyConfirm(null);
     setFormData(prev => ({ ...prev, [field]: newValue }));
   };
 
@@ -1223,6 +1411,18 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast, isOnline 
       return;
     }
 
+    // Validación inteligente anti-errores por cambio brusco (>50% y >=5 platos respecto al último parte)
+    if (!pendingAnomalyConfirm && lastSubData && !esExcursion) {
+      const lastTotal = (Number(lastSubData.fijos) || 0) + (Number(lastSubData.tickets) || 0);
+      if (lastTotal >= 6 && Math.abs(currentTotal - lastTotal) >= 5 && Math.abs(currentTotal - lastTotal) / lastTotal >= 0.5) {
+        setPendingAnomalyConfirm({ lastTotal, currentTotal });
+        triggerHaptic([15, 30, 15]);
+        showToast(`⚠️ Cambio grande detectado (antes ${lastTotal}, hoy ${currentTotal}). Pulsa de nuevo para confirmar.`, "warning");
+        return;
+      }
+    }
+    setPendingAnomalyConfirm(null);
+
     setSending(true);
     const targetDate = esExcursion && fechaExcursion ? fechaExcursion : getLocalISODate();
     const docId = `${targetDate}_${formData.etapa}_${formData.curso}_${formData.letra}`;
@@ -1352,6 +1552,7 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast, isOnline 
       
       setSending(false); 
       setCompleted(true);
+      triggerHaptic([15, 40, 15]);
       
       // Lanzar confeti y comprobar Easter Egg al completar envío con éxito
       const easterEggInfo = checkEasterEgg(formData.fijos, formData.tickets, formData.profesorSeQueda);
@@ -1535,17 +1736,22 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast, isOnline 
             </div>
           </div>
 
-          <a 
-            href={appSettings?.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing"} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="self-stretch sm:self-center px-4 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg shadow-emerald-950/40 border border-emerald-300/40 flex items-center justify-center gap-2 transition-all active:scale-95 shrink-0 hover:ring-2 hover:ring-emerald-300/50"
-            title="Abrir el menú del mes en Google Drive"
+          <button 
+            type="button"
+            onClick={() => {
+              if (onOpenMenu) {
+                onOpenMenu();
+              } else {
+                window.open(appSettings?.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing", "_blank", "noopener,noreferrer");
+              }
+            }}
+            className="self-stretch sm:self-center px-4 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg shadow-emerald-950/40 border border-emerald-300/40 flex items-center justify-center gap-2 transition-all active:scale-95 shrink-0 hover:ring-2 hover:ring-emerald-300/50 cursor-pointer"
+            title="Ver el menú del mes"
           >
             <UtensilsCrossed className="w-4 h-4 text-emerald-100" />
             <span className="tracking-wide">🍽️ Ver Menú del Mes</span>
-            <ExternalLink className="w-3.5 h-3.5 text-emerald-100/90" />
-          </a>
+            <Eye className="w-3.5 h-3.5 text-emerald-100/90" />
+          </button>
         </div>
         <School className="absolute -right-4 -bottom-5 w-24 h-24 text-white/5 rotate-12 pointer-events-none" />
       </div>
@@ -2027,14 +2233,31 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast, isOnline 
                      onChange={e => handleInputChange("fijos", e.target.value)} 
                      className="w-full cursor-pointer relative z-10 my-1"
                    />
-                   <div className="flex justify-between items-center text-[10px] text-slate-400 dark:text-slate-500 mt-1.5 font-bold px-1">
+                   <div className="flex justify-between items-center text-[10px] text-slate-400 dark:text-slate-500 mt-1.5 font-bold px-1 flex-wrap gap-1.5">
                      <span>0</span>
-                     <div className="flex gap-1.5">
+                     <div className="flex flex-wrap gap-1.5 justify-center">
+                       {lastSubData && Number(lastSubData.fijos) > 0 && (
+                         <button
+                           type="button"
+                           onClick={() => {
+                             triggerHaptic(10);
+                             setPendingAnomalyConfirm(null);
+                             handleInputChange("fijos", Number(lastSubData.fijos));
+                           }}
+                           className={`px-2 py-0.5 rounded-md text-[10px] font-black transition-all border ${
+                             Number(formData.fijos) === Number(lastSubData.fijos)
+                               ? "bg-indigo-600 text-white border-indigo-600"
+                               : "bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100"
+                           }`}
+                         >
+                           ⚡ Igual que ayer ({lastSubData.fijos})
+                         </button>
+                       )}
                        {[10, 15, 20, 25].filter(n => n <= appSettings.maxComensales).map(preset => (
                          <button
                            key={preset}
                            type="button"
-                           onClick={() => handleInputChange("fijos", preset)}
+                           onClick={() => { triggerHaptic(10); setPendingAnomalyConfirm(null); handleInputChange("fijos", preset); }}
                            className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold transition-all ${
                              Number(formData.fijos) === preset
                                ? "bg-blue-600 text-white"
@@ -2567,10 +2790,76 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast, isOnline 
                   )}
                 </div>
 
-                <div className="pt-5 pb-16 sm:pb-2 border-t border-slate-100 dark:border-slate-800">
+                {/* Validaciones inteligentes anti-errores en tiempo real */}
+                {(especialesCount > currentTotal || (Number(formData.catequesis) || 0) > currentTotal || pendingAnomalyConfirm) && (
+                  <div className="space-y-2 animate-fade-in">
+                    {especialesCount > currentTotal && (
+                      <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left">
+                        <div className="flex items-start gap-2 text-xs text-amber-900 dark:text-amber-200 font-bold">
+                          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                          <span>
+                            Hay <strong>{especialesCount}</strong> dietas especiales marcadas como COME HOY, pero el total de platos es <strong>{currentTotal}</strong>.
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            triggerHaptic(10);
+                            handleInputChange("fijos", Math.max(Number(formData.fijos) || 0, especialesCount - (Number(formData.tickets) || 0)));
+                          }}
+                          className="self-start sm:self-center px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-black rounded-xl shrink-0 active:scale-95 transition-all"
+                        >
+                          Ajustar a {especialesCount}
+                        </button>
+                      </div>
+                    )}
+
+                    {(Number(formData.catequesis) || 0) > currentTotal && (
+                      <div className="bg-orange-50 dark:bg-orange-950/30 border border-orange-300 dark:border-orange-800 rounded-2xl p-3 flex items-start gap-2 text-xs text-orange-900 dark:text-orange-200 font-bold text-left">
+                        <AlertTriangle className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+                        <span>
+                          Has indicado <strong>{formData.catequesis}</strong> en Catequesis, más que el total de comensales (<strong>{currentTotal}</strong>). Recuerda incluirlos arriba.
+                        </span>
+                      </div>
+                    )}
+
+                    {pendingAnomalyConfirm && (
+                      <div className="bg-blue-50 dark:bg-blue-950/40 border-2 border-blue-400 dark:border-blue-700 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-left">
+                        <div className="text-xs text-blue-950 dark:text-blue-200 font-bold">
+                          ⚡ En el último parte fueron <strong>{pendingAnomalyConfirm.lastTotal}</strong> platos y hoy has puesto <strong>{pendingAnomalyConfirm.currentTotal}</strong>. ¿Es correcto?
+                        </div>
+                        <div className="flex gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => setPendingAnomalyConfirm(null)}
+                            className="px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[11px] font-bold rounded-xl"
+                          >
+                            Revisar
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleSubmit}
+                            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-black rounded-xl shadow-sm active:scale-95"
+                          >
+                            Sí, enviar {pendingAnomalyConfirm.currentTotal}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <div className="pt-5 pb-28 sm:pb-2 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex justify-between items-center mb-4 px-2">
                     <span className="font-bold text-slate-500 dark:text-slate-400 text-sm">{esExcursion ? "Total picnics solicitados:" : "Platos de asistencia total:"}</span>
-                    <span className="text-3xl font-black text-slate-800 dark:text-slate-100">{currentTotal}</span>
+                    <div className="flex items-center gap-2">
+                      {especialesCount > 0 && (
+                        <span className="text-xs font-black text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-2.5 py-1 rounded-xl">
+                          🥗 {especialesCount} {especialesCount === 1 ? "especial" : "especiales"}
+                        </span>
+                      )}
+                      <span className="text-3xl font-black text-slate-800 dark:text-slate-100">{currentTotal}</span>
+                    </div>
                   </div>
                   
                   <button 
@@ -2583,8 +2872,8 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast, isOnline 
                   </button>
                 </div>
 
-                {/* Barra Flotante Inferior Ergonómica (Thumb-Zone Action Bar para Móvil) */}
-                <div className="fixed bottom-0 left-0 right-0 p-3 pb-safe-bottom bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80 z-30 shadow-[0_-8px_30px_rgba(15,23,42,0.12)] print:hidden">
+                {/* Barra Flotante Inferior Ergonómica (Encima de la barra móvil nativa para cero solapamiento) */}
+                <div className="fixed bottom-[62px] sm:bottom-0 left-0 right-0 p-2.5 sm:p-3 sm:pb-safe-bottom bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80 z-30 shadow-[0_-6px_24px_rgba(15,23,42,0.1)] print:hidden">
                   <div className="max-w-xl mx-auto flex items-center gap-3">
                     <div className="flex flex-col min-w-[100px] pl-1 text-left">
                       <span className="text-[9.5px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400">
@@ -2667,9 +2956,14 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast, isOnline 
 }
 
 // VISTA COCINA (ADMINISTRACIÓN)
-function AdminView({ registros, selectedDate, setSelectedDate, loading, dataError, onRetry, appSettings, showToast, db, setView, setSettingsInitialTab }) {
+function AdminView({ registros, selectedDate, setSelectedDate, loading, dataError, onRetry, appSettings, showToast, db, setView, setSettingsInitialTab, onOpenMenu, onJumpToClass }) {
   const [activeTab, setActiveTab] = useState("daily"); // "daily" | "trends" | "monthly"
   const [kitchenMode, setKitchenMode] = useState("simple"); // "simple" | "detailed"
+  const [kioskMode, setKioskMode] = useState(false); // Modo Pantalla de Cocina (cifras grandes + Wake Lock)
+  const [wakeLockActive, setWakeLockActive] = useState(false);
+  const wakeLockRef = useRef(null);
+  const [upcomingExcursions, setUpcomingExcursions] = useState([]);
+  const [platedMap, setPlatedMap] = useState({});
   const [showClasses, setShowClasses] = useState(false);
   const [showDietDetail, setShowDietDetail] = useState(false);
   const [showObservations, setShowObservations] = useState(false);
@@ -2678,6 +2972,117 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [roster, setRoster] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
+
+  // Cargar checklist de bandejas emplatadas para la fecha seleccionada
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(`comedor_plated_${selectedDate}`);
+      setPlatedMap(saved ? JSON.parse(saved) : {});
+    } catch (e) {
+      setPlatedMap({});
+    }
+  }, [selectedDate]);
+
+  const togglePlated = (key) => {
+    triggerHaptic(10);
+    setPlatedMap(prev => {
+      const next = { ...prev, [key]: !prev[key] };
+      try {
+        localStorage.setItem(`comedor_plated_${selectedDate}`, JSON.stringify(next));
+      } catch (e) {}
+      return next;
+    });
+  };
+
+  const resetPlated = () => {
+    setPlatedMap({});
+    try {
+      localStorage.removeItem(`comedor_plated_${selectedDate}`);
+    } catch (e) {}
+    showToast("Checklist de emplatado reiniciado.", "info");
+  };
+
+  // Screen Wake Lock cuando está activo el Modo Pantalla de Cocina
+  useEffect(() => {
+    let active = true;
+    const acquireWakeLock = async () => {
+      if (!kioskMode) {
+        if (wakeLockRef.current) {
+          try { await wakeLockRef.current.release(); } catch (e) {}
+          wakeLockRef.current = null;
+        }
+        if (active) setWakeLockActive(false);
+        return;
+      }
+      if (typeof navigator !== "undefined" && navigator.wakeLock && navigator.wakeLock.request) {
+        try {
+          const lock = await navigator.wakeLock.request("screen");
+          if (!active) {
+            try { await lock.release(); } catch (e) {}
+            return;
+          }
+          wakeLockRef.current = lock;
+          setWakeLockActive(true);
+          lock.addEventListener("release", () => {
+            if (active) setWakeLockActive(false);
+          });
+        } catch (e) {
+          if (active) setWakeLockActive(false);
+        }
+      }
+    };
+    acquireWakeLock();
+    return () => {
+      active = false;
+      if (wakeLockRef.current) {
+        wakeLockRef.current.release().catch(() => {});
+        wakeLockRef.current = null;
+      }
+    };
+  }, [kioskMode]);
+
+  // Radar de Próximas Excursiones / Picnics en los próximos 7 días
+  useEffect(() => {
+    if (!db || activeTab !== "daily") return;
+    let cancelled = false;
+    const fetchUpcomingPicnics = async () => {
+      try {
+        const base = new Date(selectedDate + "T12:00:00");
+        const startNext = new Date(base);
+        startNext.setDate(startNext.getDate() + 1);
+        const endNext = new Date(base);
+        endNext.setDate(endNext.getDate() + 7);
+        const startStr = getLocalISODate(startNext);
+        const endStr = getLocalISODate(endNext);
+
+        const q = query(
+          collection(db, "registros_diarios"),
+          where("fecha", ">=", startStr),
+          where("fecha", "<=", endStr)
+        );
+        const snap = await getDocs(q);
+        if (cancelled) return;
+        const grouped = {};
+        snap.docs.forEach(d => {
+          const r = d.data();
+          if (r.esExcursion || r.modalidad === "picnic") {
+            const f = r.fecha;
+            if (!grouped[f]) grouped[f] = { fecha: f, totalPicnics: 0, especiales: 0, clases: [] };
+            const tot = (Number(r.fijos) || 0) + (Number(r.tickets) || 0);
+            grouped[f].totalPicnics += tot;
+            grouped[f].especiales += (r.especiales ? r.especiales.length : 0);
+            grouped[f].clases.push(`${r.curso} ${r.letra} (${tot})`);
+          }
+        });
+        const list = Object.values(grouped).sort((a, b) => a.fecha.localeCompare(b.fecha));
+        setUpcomingExcursions(list);
+      } catch (err) {
+        console.warn("No se pudieron cargar próximos picnics:", err);
+      }
+    };
+    fetchUpcomingPicnics();
+    return () => { cancelled = true; };
+  }, [db, selectedDate, activeTab]);
 
   // Monitor de recepción de partes por aula en el día seleccionado
   const receptionStatus = useMemo(() => {
@@ -2689,14 +3094,14 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
     const pendingInfantil = [];
     cursosInf.forEach(c => {
       letrasList.forEach(l => {
-        if (!sentSet.has(`Infantil_${c}_${l}`)) pendingInfantil.push(`${c} ${l}`);
+        if (!sentSet.has(`Infantil_${c}_${l}`)) pendingInfantil.push({ etapa: "Infantil", curso: c, letra: l, label: `${c} ${l}` });
       });
     });
 
     const pendingPrimaria = [];
     cursosPri.forEach(c => {
       letrasList.forEach(l => {
-        if (!sentSet.has(`Primaria_${c}_${l}`)) pendingPrimaria.push(`${c} ${l}`);
+        if (!sentSet.has(`Primaria_${c}_${l}`)) pendingPrimaria.push({ etapa: "Primaria", curso: c, letra: l, label: `${c} ${l}` });
       });
     });
 
@@ -3258,6 +3663,81 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
 
   const handlePrint = () => {
     window.print();
+  };
+
+  // Copiar resumen diario formateado para WhatsApp / Dirección
+  const handleCopyWhatsAppSummary = async () => {
+    const fechaBonita = new Date(selectedDate + "T12:00:00").toLocaleDateString("es-ES", {
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    });
+    const lines = [
+      `🍽️ *COMEDOR SAN BUENAVENTURA*`,
+      `📅 ${fechaBonita.charAt(0).toUpperCase() + fechaBonita.slice(1)}`,
+      `✅ Aulas registradas: ${receptionStatus.totalSent}/${receptionStatus.totalExpected}`,
+      ``,
+      `📊 *TOTAL COMEDOR: ${stats.total} platos*`,
+      `• 🍼 Infantil: *${stats.totInf}* (${stats.totalesCursosInfantil.map(c => `${c.curso}: ${c.total}`).join(" | ")})`,
+      `• 🎒 Primaria: *${stats.totPri}* (${stats.totalesCursosPrimaria.map(c => `${c.curso}: ${c.total}`).join(" | ")})`
+    ];
+
+    if (stats.totPicnics > 0) {
+      lines.push(`• 🎒 Picnics excursión: *${stats.totPicnics}* (${stats.totInfPicnic} Inf / ${stats.totPriPicnic} Pri)`);
+    }
+    if (stats.totTickets > 0) {
+      lines.push(`• 🎫 Tickets sueltos incluidos: *${stats.totTickets}*`);
+    }
+    if (allergySummary.length > 0) {
+      lines.push(``);
+      lines.push(`🥗 *DIETAS ESPECIALES (${presentes.length}):*`);
+      allergySummary.forEach(item => {
+        lines.push(`• ${item.icon} ${item.label}: *${item.total}* (${item.infantil} Inf / ${item.primaria} Pri)`);
+      });
+    }
+    if (roboticaSummary) {
+      lines.push(``);
+      lines.push(`🤖 *ROBÓTICA (turno tardío):* ${roboticaSummary.total} niños (${roboticaSummary.desglose.map(i => `${i.clase}: ${i.cantidad}`).join(", ")})`);
+    }
+    if (catequesisSummary && catequesisSummary.cursosData.length > 0) {
+      lines.push(``);
+      catequesisSummary.cursosData.forEach(cData => {
+        lines.push(`📖 *CATEQUESIS (${cData.curso} Pri):* ${cData.totalCatequesis} en catequesis (de ${cData.totalComensales} comensales)`);
+      });
+    }
+    if (stats.profesoresList && stats.profesoresList.length > 0) {
+      lines.push(``);
+      lines.push(`👩‍🏫 *Docentes (${stats.profesoresList.length}, +0 platos):* ${stats.profesoresList.map(p => p.nombre).join(", ")}`);
+    }
+
+    const ok = await copyTextToClipboard(lines.join("\n"));
+    triggerHaptic(12);
+    if (ok) {
+      showToast("📋 Resumen copiado listo para pegar en WhatsApp.", "success");
+    } else {
+      showToast("No se pudo copiar automáticamente al portapapeles.", "error");
+    }
+  };
+
+  // Copiar listado de aulas pendientes para el grupo de profesores
+  const handleCopyPendingClasses = async () => {
+    const lines = [
+      `⏰ *Comedor SB — Aulas pendientes de pasar lista (${selectedDate}):*`
+    ];
+    if (receptionStatus.pendingInfantil.length > 0) {
+      lines.push(`🍼 *Infantil (${receptionStatus.pendingInfantil.length}):* ${receptionStatus.pendingInfantil.map(i => i.label).join(", ")}`);
+    }
+    if (receptionStatus.pendingPrimaria.length > 0) {
+      lines.push(`🎒 *Primaria (${receptionStatus.pendingPrimaria.length}):* ${receptionStatus.pendingPrimaria.map(i => i.label).join(", ")}`);
+    }
+    lines.push(`🙏 ¡Gracias! Paz y Bien.`);
+    const ok = await copyTextToClipboard(lines.join("\n"));
+    triggerHaptic(12);
+    if (ok) {
+      showToast("📋 Aulas pendientes copiadas para WhatsApp.", "success");
+    } else {
+      showToast("No se pudo copiar al portapapeles.", "error");
+    }
   };
 
   // Exportar datos de asistencia a formato CSV
@@ -4235,21 +4715,50 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
             </div>
 
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
-              <a
-                href={appSettings?.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl text-xs font-black transition-all flex items-center gap-2 shadow-md shadow-emerald-950/20 active:scale-95 border border-emerald-400/30"
-                title="Abrir Menú del Mes en Google Drive"
+              <button
+                type="button"
+                onClick={() => {
+                  if (onOpenMenu) {
+                    onOpenMenu();
+                  } else {
+                    window.open(appSettings?.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing", "_blank", "noopener,noreferrer");
+                  }
+                }}
+                className="px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl text-xs font-black transition-all flex items-center gap-1.5 shadow-md shadow-emerald-950/20 active:scale-95 border border-emerald-400/30 cursor-pointer"
+                title="Ver Menú del Mes"
               >
-                <UtensilsCrossed className="w-4 h-4 text-emerald-100" />
-                <span>🍽️ Menú del Mes</span>
-                <ExternalLink className="w-3.5 h-3.5 opacity-90" />
-              </a>
+                <UtensilsCrossed className="w-3.5 h-3.5 text-emerald-100" />
+                <span>🍽️ Menú</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyWhatsAppSummary}
+                className="px-3 py-2 bg-green-50 dark:bg-green-950/40 hover:bg-green-100 dark:hover:bg-green-900/50 text-green-800 dark:text-green-300 border border-green-200 dark:border-green-800 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 shadow-xs active:scale-95"
+                title="Copiar resumen diario listo para pegar en WhatsApp"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                <span>WhatsApp</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  triggerHaptic(10);
+                  setKioskMode(!kioskMode);
+                }}
+                className={`px-3 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 shadow-xs active:scale-95 border ${
+                  kioskMode
+                    ? "bg-blue-600 text-white border-blue-500 shadow-blue-500/25"
+                    : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-50"
+                }`}
+                title="Modo Pantalla de Cocina: amplía totales y evita que la pantalla se apague"
+              >
+                {kioskMode ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+                <span>{kioskMode ? (wakeLockActive ? "Pantalla Activa" : "Salir Pantalla") : "Pantalla"}</span>
+              </button>
               <button
                 type="button"
                 onClick={handlePrint}
-                className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm active:scale-95"
+                className="px-3 py-2 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm active:scale-95"
                 title="Imprimir resumen de cocina"
               >
                 <Printer className="w-3.5 h-3.5" />
@@ -4258,7 +4767,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
               <button
                 type="button"
                 onClick={handleExportCSV}
-                className="px-3.5 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm active:scale-95"
+                className="px-3 py-2 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm active:scale-95"
                 title="Descargar Excel CSV"
               >
                 <Download className="w-3.5 h-3.5" />
@@ -4305,65 +4814,138 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
               </div>
 
               {!receptionStatus.allDone && (
-                <button
-                  type="button"
-                  onClick={() => setShowPendingClasses(!showPendingClasses)}
-                  className="self-start sm:self-center text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700 flex items-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <span>{showPendingClasses ? "Ocultar pendientes" : "Ver aulas pendientes"}</span>
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showPendingClasses ? "rotate-180" : ""}`} />
-                </button>
+                <div className="flex items-center gap-1.5 self-start sm:self-center">
+                  <button
+                    type="button"
+                    onClick={handleCopyPendingClasses}
+                    className="text-[11px] font-extrabold text-green-700 dark:text-green-300 bg-green-50 dark:bg-green-950/40 hover:bg-green-100 px-2.5 py-1.5 rounded-xl border border-green-200 dark:border-green-800 flex items-center gap-1 transition-colors cursor-pointer active:scale-95"
+                    title="Copiar aulas pendientes para enviar al grupo de profesores"
+                  >
+                    <Copy className="w-3 h-3" />
+                    <span>Copiar</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowPendingClasses(!showPendingClasses)}
+                    className="text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700 flex items-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <span>{showPendingClasses ? "Ocultar pendientes" : "Ver pendientes"}</span>
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showPendingClasses ? "rotate-180" : ""}`} />
+                  </button>
+                </div>
               )}
             </div>
 
             {showPendingClasses && !receptionStatus.allDone && (
-              <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left animate-fade-in">
-                <div className="bg-pink-50/50 dark:bg-pink-950/15 border border-pink-100 dark:border-pink-900/30 rounded-xl p-2.5">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-pink-700 dark:text-pink-300 block mb-1.5">
-                    🍼 Infantil Pendientes ({receptionStatus.pendingInfantil.length})
-                  </span>
-                  {receptionStatus.pendingInfantil.length === 0 ? (
-                    <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">✓ Infantil completo</span>
-                  ) : (
-                    <div className="flex flex-wrap gap-1">
-                      {receptionStatus.pendingInfantil.map(cl => (
-                        <span key={cl} className="text-[10.5px] font-bold bg-white dark:bg-slate-900 text-pink-700 dark:text-pink-300 border border-pink-200/70 dark:border-pink-800/50 px-2 py-0.5 rounded-lg">
-                          {cl}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-                <div className="bg-blue-50/50 dark:bg-blue-950/15 border border-blue-100 dark:border-blue-900/30 rounded-xl p-2.5">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-300 block mb-1.5">
-                    🎒 Primaria Pendientes ({receptionStatus.pendingPrimaria.length})
-                  </span>
-                  {receptionStatus.pendingPrimaria.length === 0 ? (
-                    <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">✓ Primaria completo</span>
-                  ) : (
-                    <div className="flex flex-wrap gap-1">
-                      {receptionStatus.pendingPrimaria.map(cl => (
-                        <span key={cl} className="text-[10.5px] font-bold bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/50 px-2 py-0.5 rounded-lg">
-                          {cl}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+              <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2 animate-fade-in">
+                <p className="text-[10.5px] text-slate-500 dark:text-slate-400 font-semibold text-left">
+                  💡 Pulsa cualquier aula pendiente para abrir su parte y registrarla en 1 toque:
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
+                  <div className="bg-pink-50/50 dark:bg-pink-950/15 border border-pink-100 dark:border-pink-900/30 rounded-xl p-2.5">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-pink-700 dark:text-pink-300 block mb-1.5">
+                      🍼 Infantil Pendientes ({receptionStatus.pendingInfantil.length})
+                    </span>
+                    {receptionStatus.pendingInfantil.length === 0 ? (
+                      <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">✓ Infantil completo</span>
+                    ) : (
+                      <div className="flex flex-wrap gap-1.5">
+                        {receptionStatus.pendingInfantil.map(cl => (
+                          <button
+                            key={cl.label}
+                            type="button"
+                            onClick={() => onJumpToClass && onJumpToClass(cl)}
+                            className="text-[10.5px] font-bold bg-white dark:bg-slate-900 text-pink-700 dark:text-pink-300 border border-pink-200/80 dark:border-pink-800/50 hover:bg-pink-100 dark:hover:bg-pink-950/60 px-2.5 py-1 rounded-lg active:scale-95 transition-all cursor-pointer"
+                            title={`Registrar parte de ${cl.label} Infantil`}
+                          >
+                            {cl.label} →
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div className="bg-blue-50/50 dark:bg-blue-950/15 border border-blue-100 dark:border-blue-900/30 rounded-xl p-2.5">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-300 block mb-1.5">
+                      🎒 Primaria Pendientes ({receptionStatus.pendingPrimaria.length})
+                    </span>
+                    {receptionStatus.pendingPrimaria.length === 0 ? (
+                      <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">✓ Primaria completo</span>
+                    ) : (
+                      <div className="flex flex-wrap gap-1.5">
+                        {receptionStatus.pendingPrimaria.map(cl => (
+                          <button
+                            key={cl.label}
+                            type="button"
+                            onClick={() => onJumpToClass && onJumpToClass(cl)}
+                            className="text-[10.5px] font-bold bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/50 hover:bg-blue-100 dark:hover:bg-blue-950/60 px-2.5 py-1 rounded-lg active:scale-95 transition-all cursor-pointer"
+                            title={`Registrar parte de ${cl.label} Primaria`}
+                          >
+                            {cl.label} →
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             )}
           </div>
 
+          {/* Radar de Próximas Excursiones / Picnics (Próximos 7 días) */}
+          {upcomingExcursions.length > 0 && (
+            <div className="bg-gradient-to-r from-purple-50 to-indigo-50/70 dark:from-purple-950/30 dark:to-indigo-950/20 rounded-2xl p-3.5 border border-purple-200/80 dark:border-purple-800/50 shadow-xs print:hidden animate-fade-in">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-xs font-black uppercase tracking-wider text-purple-800 dark:text-purple-300 flex items-center gap-1.5">
+                  🎒 Próximos Picnics Programados (7 días)
+                </span>
+                <span className="text-[10px] font-extrabold bg-purple-200/80 dark:bg-purple-900/70 text-purple-900 dark:text-purple-200 px-2 py-0.5 rounded-full">
+                  {upcomingExcursions.length} {upcomingExcursions.length === 1 ? "día" : "días"}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {upcomingExcursions.map(exc => {
+                  const fechaTxt = new Date(exc.fecha + "T12:00:00").toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" });
+                  return (
+                    <button
+                      key={exc.fecha}
+                      type="button"
+                      onClick={() => setSelectedDate(exc.fecha)}
+                      className="flex items-center gap-2 bg-white dark:bg-slate-900 hover:bg-purple-50 dark:hover:bg-purple-950/50 border border-purple-200 dark:border-purple-800 rounded-xl px-3 py-2 text-left transition-all active:scale-95 shadow-xs cursor-pointer"
+                      title="Ver detalle de este día en Cocina"
+                    >
+                      <div>
+                        <div className="text-[11px] font-black text-purple-800 dark:text-purple-300 capitalize">
+                          {fechaTxt} • {exc.totalPicnics} picnics {exc.especiales > 0 ? `(${exc.especiales} esp)` : ""}
+                        </div>
+                        <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                          {exc.clases.join(" • ")}
+                        </div>
+                      </div>
+                      <ChevronRight className="w-3.5 h-3.5 text-purple-500 shrink-0" />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {/* Tarjeta Principal de Totales Esenciales de Cocina (Vista Inmediata: Total, Etapas y Cursos) */}
-          <div className="bg-gradient-to-br from-emerald-600 via-teal-700 to-blue-700 rounded-3xl p-6 text-white shadow-lg relative overflow-hidden print:bg-white print:text-black print:border-2 print:border-black print:p-4 animate-fade-in text-left">
+          <div className={`bg-gradient-to-br from-emerald-600 via-teal-700 to-blue-700 rounded-3xl ${kioskMode ? "p-7 sm:p-8 ring-4 ring-emerald-400/40" : "p-6"} text-white shadow-lg relative overflow-hidden print:bg-white print:text-black print:border-2 print:border-black print:p-4 animate-fade-in text-left transition-all`}>
             {/* Bloque 1: Total General y Totales por Etapa */}
             <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/20 pb-5 print:border-black">
               <div>
-                <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-100 bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm print:text-black print:bg-transparent">
-                  🍽️ TOTAL COMEDOR
-                </span>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-100 bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm print:text-black print:bg-transparent">
+                    🍽️ TOTAL COMEDOR
+                  </span>
+                  {kioskMode && (
+                    <span className="text-[10px] font-black uppercase tracking-wider bg-amber-400/25 text-amber-100 border border-amber-300/40 px-2.5 py-0.5 rounded-full print:hidden">
+                      📺 Modo Pantalla {wakeLockActive ? "• Antiapagado ON" : ""}
+                    </span>
+                  )}
+                </div>
                 <div className="flex items-baseline gap-3 mt-2">
-                  <span className="text-5xl md:text-6xl font-black tracking-tight">{stats.total}</span>
+                  <span className={`${kioskMode ? "text-7xl md:text-8xl" : "text-5xl md:text-6xl"} font-black tracking-tight transition-all`}>{stats.total}</span>
                   <span className="text-xl font-bold text-emerald-100 print:text-black">niños en total</span>
                 </div>
               </div>
@@ -4374,7 +4956,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                   <div className="text-[11px] text-pink-100 uppercase tracking-wider font-extrabold print:text-slate-600 flex items-center justify-center gap-1">
                     <span>🍼 Infantil</span>
                   </div>
-                  <div className="text-2xl md:text-3xl font-black mt-0.5">{stats.totInf}</div>
+                  <div className={`${kioskMode ? "text-4xl md:text-5xl" : "text-2xl md:text-3xl"} font-black mt-0.5 transition-all`}>{stats.totInf}</div>
                   <div className="text-[10px] text-emerald-100/80 font-medium">niños</div>
                 </div>
 
@@ -4382,7 +4964,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                   <div className="text-[11px] text-blue-100 uppercase tracking-wider font-extrabold print:text-slate-600 flex items-center justify-center gap-1">
                     <span>🎒 Primaria</span>
                   </div>
-                  <div className="text-2xl md:text-3xl font-black mt-0.5">{stats.totPri}</div>
+                  <div className={`${kioskMode ? "text-4xl md:text-5xl" : "text-2xl md:text-3xl"} font-black mt-0.5 transition-all`}>{stats.totPri}</div>
                   <div className="text-[10px] text-emerald-100/80 font-medium">niños</div>
                 </div>
               </div>
@@ -4796,52 +5378,112 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                       </div>
                     )}
 
-                    {/* Matriz de Emplatado por Alergia */}
-                    {Object.keys(consolidatedDietGroups).length > 0 && (
-                      <div className="bg-amber-50/40 dark:bg-amber-950/10 border border-amber-200/60 dark:border-amber-900/30 rounded-2xl p-4 space-y-3">
-                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                          <h4 className="font-extrabold text-xs text-amber-900 dark:text-amber-300 uppercase tracking-wider flex items-center gap-2">
-                            <Salad className="w-4 h-4 text-amber-600" /> Matriz de Emplatado: Dietas Confirmadas
-                          </h4>
-                          {setView && (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                if (setSettingsInitialTab) setSettingsInitialTab("roster");
-                                setView("settings");
-                              }}
-                              className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 hover:text-indigo-800 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1 shadow-xs cursor-pointer active:scale-95"
-                              title="Gestionar fichas de alérgicos y patrones de asistencia"
-                            >
-                              <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
-                              <span>Editar Alérgicos (Admin)</span>
-                            </button>
-                          )}
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                          {Object.entries(consolidatedDietGroups).map(([dietName, pupils]) => (
-                            <div key={dietName} className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-amber-200/60 dark:border-slate-800 shadow-xs text-xs">
-                              <div className="flex justify-between items-start font-bold border-b border-slate-100 dark:border-slate-800 pb-1.5 mb-1.5">
-                                <span className="text-amber-800 dark:text-amber-400">{dietName}</span>
-                                <span className="text-[10px] bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-extrabold px-1.5 py-0.5 rounded">
-                                  {pupils.length} {pupils.length === 1 ? "ración" : "raciones"}
+                    {/* Matriz de Emplatado por Alergia con Checklist Interactivo */}
+                    {Object.keys(consolidatedDietGroups).length > 0 && (() => {
+                      const allTrayKeys = [];
+                      Object.entries(consolidatedDietGroups).forEach(([dietName, pupils]) => {
+                        pupils.forEach((p, idx) => allTrayKeys.push(`${dietName}_${p.clase}_${p.nombre}_${idx}`));
+                      });
+                      const totalTrays = allTrayKeys.length;
+                      const doneTrays = allTrayKeys.filter(k => platedMap[k]).length;
+                      const pctTrays = totalTrays > 0 ? Math.round((doneTrays / totalTrays) * 100) : 0;
+
+                      return (
+                        <div className="bg-amber-50/40 dark:bg-amber-950/10 border border-amber-200/60 dark:border-amber-900/30 rounded-2xl p-4 space-y-3">
+                          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                            <div className="text-left">
+                              <h4 className="font-extrabold text-xs text-amber-900 dark:text-amber-300 uppercase tracking-wider flex items-center gap-2">
+                                <Salad className="w-4 h-4 text-amber-600" /> Matriz de Emplatado: Dietas Confirmadas
+                              </h4>
+                              <div className="flex items-center gap-2 mt-1 print:hidden">
+                                <span className={`text-[10.5px] font-extrabold px-2 py-0.5 rounded-full ${
+                                  doneTrays === totalTrays && totalTrays > 0
+                                    ? "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300"
+                                    : "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300"
+                                }`}>
+                                  ✓ {doneTrays} de {totalTrays} bandejas emplatadas ({pctTrays}%)
                                 </span>
-                              </div>
-                              <div className="space-y-1">
-                                {pupils.map((p, idx) => (
-                                  <div key={idx} className="flex justify-between items-center text-[11px] text-slate-600 dark:text-slate-400">
-                                    <span className="font-medium truncate mr-2">• {p.nombre}</span>
-                                    <span className="font-bold text-slate-700 dark:text-slate-300 shrink-0 text-[10px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
-                                      {p.clase} ({p.etapa})
-                                    </span>
-                                  </div>
-                                ))}
+                                {doneTrays > 0 && (
+                                  <button
+                                    type="button"
+                                    onClick={resetPlated}
+                                    className="text-[10px] font-bold text-slate-500 hover:text-red-600 underline cursor-pointer"
+                                  >
+                                    Reiniciar
+                                  </button>
+                                )}
                               </div>
                             </div>
-                          ))}
+                            {setView && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (setSettingsInitialTab) setSettingsInitialTab("roster");
+                                  setView("settings");
+                                }}
+                                className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 hover:text-indigo-800 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1 shadow-xs cursor-pointer active:scale-95 print:hidden"
+                                title="Gestionar fichas de alérgicos y patrones de asistencia"
+                              >
+                                <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
+                                <span>Editar Alérgicos (Admin)</span>
+                              </button>
+                            )}
+                          </div>
+
+                          <div className="w-full h-1.5 bg-amber-100 dark:bg-slate-800 rounded-full overflow-hidden print:hidden">
+                            <div
+                              className={`h-full rounded-full transition-all duration-300 ${doneTrays === totalTrays && totalTrays > 0 ? "bg-emerald-500" : "bg-amber-500"}`}
+                              style={{ width: `${pctTrays}%` }}
+                            />
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                            {Object.entries(consolidatedDietGroups).map(([dietName, pupils]) => (
+                              <div key={dietName} className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-amber-200/60 dark:border-slate-800 shadow-xs text-xs">
+                                <div className="flex justify-between items-start font-bold border-b border-slate-100 dark:border-slate-800 pb-1.5 mb-1.5">
+                                  <span className="text-amber-800 dark:text-amber-400">{dietName}</span>
+                                  <span className="text-[10px] bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-extrabold px-1.5 py-0.5 rounded">
+                                    {pupils.length} {pupils.length === 1 ? "ración" : "raciones"}
+                                  </span>
+                                </div>
+                                <div className="space-y-1">
+                                  {pupils.map((p, idx) => {
+                                    const trayKey = `${dietName}_${p.clase}_${p.nombre}_${idx}`;
+                                    const isPlated = !!platedMap[trayKey];
+                                    return (
+                                      <button
+                                        key={trayKey}
+                                        type="button"
+                                        onClick={() => togglePlated(trayKey)}
+                                        className={`w-full flex justify-between items-center text-[11px] px-2 py-1.5 rounded-lg border transition-all text-left cursor-pointer active:scale-95 ${
+                                          isPlated
+                                            ? "bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 line-through opacity-80"
+                                            : "bg-slate-50/50 dark:bg-slate-800/40 border-transparent hover:border-amber-200 dark:hover:border-slate-700 text-slate-700 dark:text-slate-300"
+                                        }`}
+                                      >
+                                        <span className="font-semibold truncate mr-2 flex items-center gap-1.5">
+                                          <span className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${
+                                            isPlated
+                                              ? "bg-emerald-500 border-emerald-500 text-white"
+                                              : "border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900"
+                                          }`}>
+                                            {isPlated && <Check className="w-3 h-3 stroke-[3]" />}
+                                          </span>
+                                          <span className="truncate">{p.nombre}</span>
+                                        </span>
+                                        <span className="font-bold text-slate-700 dark:text-slate-300 shrink-0 text-[10px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded no-underline">
+                                          {p.clase} ({p.etapa})
+                                        </span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    )}
+                      );
+                    })()}
 
                     {/* Desglose 3 Columnas: Dietas Blandas / Alergias / Ausencias */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 divide-y lg:divide-y-0 lg:divide-x divide-slate-100 dark:divide-slate-800">
