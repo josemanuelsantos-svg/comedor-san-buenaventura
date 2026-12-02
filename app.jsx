@@ -93,7 +93,7 @@ const DEFAULT_SETTINGS = {
   letras: ["A", "B", "C"],
   cursosInfantil: ["1º", "2º", "3º"],
   cursosPrimaria: ["1º", "2º", "3º", "4º", "5º", "6º"],
-  menuUrl: "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing",
+  menuUrl: "https://drive.google.com/file/d/1VJPKG-rAouCZ-VM1wiFigqdDh3iJ3S61/view?usp=drive_link",
   incidenciasUrl: "https://comedorcsb-incidencias.vercel.app/",
   actividades: [
     {
@@ -662,7 +662,7 @@ export default function App() {
                   <li><strong>Catequesis y Robótica:</strong> Los lunes (4º Pri) y martes (3º Pri) se habilita Catequesis; los martes y jueves se indica el turno tardío de Robótica.</li>
                   <li><strong>Enviar a cocina:</strong> Pulsa el botón inferior. El registro se sincroniza en tiempo real.</li>
                   <li>
-                    <strong>Menú del Mes:</strong> Consulta los platos en <a href={appSettings?.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing"} target="_blank" rel="noopener noreferrer" className="text-emerald-600 dark:text-emerald-400 font-bold underline inline-flex items-center gap-0.5">Menú del Mes (Drive) <ExternalLink className="w-2.5 h-2.5 inline" /></a>.
+                    <strong>Menú del Mes:</strong> Consulta los platos en <a href={appSettings?.menuUrl || "https://drive.google.com/file/d/1VJPKG-rAouCZ-VM1wiFigqdDh3iJ3S61/view?usp=drive_link"} target="_blank" rel="noopener noreferrer" className="text-emerald-600 dark:text-emerald-400 font-bold underline inline-flex items-center gap-0.5">Menú del Mes (Drive) <ExternalLink className="w-2.5 h-2.5 inline" /></a>.
                   </li>
                   <li>
                     <strong>Gestión de Incidencias:</strong> Accede al <a href={appSettings?.incidenciasUrl || "https://comedorcsb-incidencias.vercel.app/"} target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 font-bold underline inline-flex items-center gap-0.5">Portal de Incidencias <ExternalLink className="w-2.5 h-2.5 inline" /></a>.
@@ -701,7 +701,7 @@ export default function App() {
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <a
-                  href={appSettings?.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing"}
+                  href={appSettings?.menuUrl || "https://drive.google.com/file/d/1VJPKG-rAouCZ-VM1wiFigqdDh3iJ3S61/view?usp=drive_link"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-3 py-1.5 bg-white/20 hover:bg-white/30 text-white rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition-all active:scale-95 border border-white/25"
@@ -721,7 +721,7 @@ export default function App() {
             </div>
             <div className="flex-1 bg-slate-100 dark:bg-slate-950 relative">
               <iframe
-                src={getDrivePreviewUrl(appSettings?.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing")}
+                src={getDrivePreviewUrl(appSettings?.menuUrl || "https://drive.google.com/file/d/1VJPKG-rAouCZ-VM1wiFigqdDh3iJ3S61/view?usp=drive_link")}
                 className="w-full h-full border-0"
                 title="Visor del Menú Escolar del Mes"
                 allow="autoplay"
@@ -1742,7 +1742,7 @@ function TeacherView({ db, user, registrosHoy, appSettings, showToast, isOnline 
               if (onOpenMenu) {
                 onOpenMenu();
               } else {
-                window.open(appSettings?.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing", "_blank", "noopener,noreferrer");
+                window.open(appSettings?.menuUrl || "https://drive.google.com/file/d/1VJPKG-rAouCZ-VM1wiFigqdDh3iJ3S61/view?usp=drive_link", "_blank", "noopener,noreferrer");
               }
             }}
             className="self-stretch sm:self-center px-4 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg shadow-emerald-950/40 border border-emerald-300/40 flex items-center justify-center gap-2 transition-all active:scale-95 shrink-0 hover:ring-2 hover:ring-emerald-300/50 cursor-pointer"
@@ -2965,8 +2965,18 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
   const [upcomingExcursions, setUpcomingExcursions] = useState([]);
   const [platedMap, setPlatedMap] = useState({});
   const [showClasses, setShowClasses] = useState(false);
-  const [showDietDetail, setShowDietDetail] = useState(false);
+  const [showDietDetail, setShowDietDetail] = useState(true); // Abierto por defecto para que Cocina vea dietas blandas, alergias y ausencias de inmediato
+  const [dietStageFilter, setDietStageFilter] = useState("all"); // "all" | "Infantil" | "Primaria"
   const [showObservations, setShowObservations] = useState(false);
+
+  const scrollToDietDetail = (stage = null) => {
+    setShowDietDetail(true);
+    if (stage) setDietStageFilter(stage);
+    setTimeout(() => {
+      const el = document.getElementById("ficha-dietas-cocina");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  };
   const [showPendingClasses, setShowPendingClasses] = useState(false);
   const [historyData, setHistoryData] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
@@ -3241,7 +3251,11 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
         primaria.push(r);
       }
       if (r.especiales) totalDietas += r.especiales.length;
-      if (r.ausencias && r.ausencias.trim().length > 0) totalAusencias++;
+      if (Array.isArray(r.especialesAusentes) && r.especialesAusentes.length > 0) {
+        totalAusencias += r.especialesAusentes.length;
+      } else if (r.ausencias && r.ausencias.trim().length > 0) {
+        totalAusencias += r.ausencias.split(",").filter(x => x.trim()).length;
+      }
     });
 
     const sortFn = (a, b) => {
@@ -3695,6 +3709,20 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
         lines.push(`• ${item.icon} ${item.label}: *${item.total}* (${item.infantil} Inf / ${item.primaria} Pri)`);
       });
     }
+    if (dietasBlandas.length > 0) {
+      lines.push(``);
+      lines.push(`🍲 *DIETAS BLANDAS (${dietasBlandas.length} — ${dietasBlandasInfantil.length} Inf / ${dietasBlandasPrimaria.length} Pri):*`);
+      dietasBlandas.forEach(dbS => {
+        lines.push(`• ${dbS.nombre} (${dbS.clase} ${dbS.etapa})`);
+      });
+    }
+    if (ausentes.length > 0) {
+      lines.push(``);
+      lines.push(`🚫 *AUSENTES - NO PREPARAR (${ausentes.length} — ${ausentesInfantil.length} Inf / ${ausentesPrimaria.length} Pri):*`);
+      ausentes.forEach(aS => {
+        lines.push(`• ${aS.nombre} (${aS.clase} ${aS.etapa}) — ${aS.nota}`);
+      });
+    }
     if (roboticaSummary) {
       lines.push(``);
       lines.push(`🤖 *ROBÓTICA (turno tardío):* ${roboticaSummary.total} niños (${roboticaSummary.desglose.map(i => `${i.clase}: ${i.cantidad}`).join(", ")})`);
@@ -3916,7 +3944,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                       🎒 Picnic Estándar: {Math.max(0, cPicnic - specialsCount)}
                     </span>
                     {specialsCount > 0 && (
-                      <span className="bg-fuchsia-50 dark:bg-fuchsia-955/40 text-fuchsia-700 dark:text-fuchsia-300 px-2 py-0.5 rounded-md border border-fuchsia-150/40 dark:border-fuchsia-900/40 print:bg-transparent print:text-black print:border-slate-300">
+                      <span className="bg-fuchsia-50 dark:bg-fuchsia-950/40 text-fuchsia-700 dark:text-fuchsia-300 px-2 py-0.5 rounded-md border border-fuchsia-200/40 dark:border-fuchsia-900/40 print:bg-transparent print:text-black print:border-slate-300">
                         🎒 Picnic Especial: {specialsCount}
                       </span>
                     )}
@@ -3998,6 +4026,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
 
     // 1. Obtener todas las observaciones/incidencias de los registros diarios
     registros.forEach(r => {
+      const hasStructuredAbsences = Array.isArray(r.especialesAusentes) && r.especialesAusentes.length > 0;
       if (r.observaciones && r.observaciones.trim()) {
         observaciones.push({
           clase: `${r.curso} ${r.letra}`,
@@ -4005,7 +4034,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
           profesor: r.profesorNombre || "Profesor/a",
           texto: r.observaciones.trim()
         });
-      } else if (r.ausencias && r.ausencias.trim() && !r.ausencias.startsWith("Faltan alumnos estables:") && !r.ausencias.includes(",")) {
+      } else if (!hasStructuredAbsences && r.ausencias && r.ausencias.trim() && !r.ausencias.startsWith("Faltan alumnos estables:") && !r.ausencias.includes(",") && !r.ausencias.includes("(")) {
         observaciones.push({
           clase: `${r.curso} ${r.letra}`,
           etapa: r.etapa,
@@ -4015,35 +4044,46 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
       }
     });
 
-    // 2. Procesar alumnos especiales de las clases enviadas
+    // 2. Procesar alumnos especiales de las clases enviadas (garantizando que NUNCA se pierda ningún registro)
     registros.forEach(r => {
-      // Alumnos estables del Roster permanente correspondientes a este aula
       const classRoster = roster.filter(s => s.etapa === r.etapa && s.curso === r.curso && s.letra === r.letra);
-      
-      // Alumnos especiales registrados en esta clase hoy (pueden ser del roster o manuales)
-      const especialesHoy = r.especiales || [];
+      const rosterById = {};
+      classRoster.forEach(s => { rosterById[s.id] = s; });
 
-      // Cruzamos los estudiantes del roster
+      const especialesHoy = r.especiales || [];
+      const seenPresentRosterIds = new Set();
+
+      // A) Incluir TODOS los especiales enviados en el parte de hoy (estables del roster o temporales/blandas)
+      especialesHoy.forEach(e => {
+        const rosterMatch = e.rosterId ? rosterById[e.rosterId] : null;
+        if (e.rosterId) seenPresentRosterIds.add(e.rosterId);
+
+        const isBlanda = Boolean(e.dietaBlanda || (rosterMatch && rosterMatch.dietaBlanda));
+        const notaFinal = (e.nota && e.nota.trim())
+          ? e.nota.trim()
+          : (rosterMatch?.nota || rosterMatch?.alergias?.join(", ") || (isBlanda ? "Dieta Blanda" : "Dieta Especial"));
+
+        presentes.push({
+          id: e.rosterId || e.id || `${r.id}_${e.nombre}`,
+          nombre: e.nombre || rosterMatch?.nombre || "Alumno/a",
+          nota: notaFinal,
+          clase: `${r.curso} ${r.letra}`,
+          etapa: r.etapa,
+          dietaBlanda: isBlanda,
+          telefono: rosterMatch?.telefono || e.telefono || "",
+          medicacion: rosterMatch?.medicacion || e.medicacion || "",
+          indicaciones: rosterMatch?.indicaciones || e.indicaciones || "",
+          option: e.option || (r.esExcursion ? "picnic" : "comedor"),
+          esManual: !e.rosterId
+        });
+      });
+
+      // B) Alumnos estables ("fijo") del roster que faltan hoy + respaldo desde r.especialesAusentes
+      const absentNamesSeen = new Set();
       classRoster.forEach(s => {
-        // ¿Estuvo presente hoy? (si su rosterId coincide con un elemento de especialesHoy)
-        const pres = especialesHoy.find(e => e.rosterId === s.id);
-        
-        if (pres) {
-          presentes.push({
-            id: s.id,
-            nombre: s.nombre,
-            nota: pres.nota || s.nota || s.alergias?.join(", ") || "Dieta Especial",
-            clase: `${r.curso} ${r.letra}`,
-            etapa: r.etapa,
-            dietaBlanda: Boolean(pres.dietaBlanda || s.dietaBlanda),
-            telefono: s.telefono || "",
-            medicacion: s.medicacion || "",
-            indicaciones: s.indicaciones || "",
-            option: pres.option || (r.esExcursion ? "picnic" : "comedor"),
-            esManual: false
-          });
-        } else if (s.tipoHabitual === "fijo") {
-          // El alumno estable suele quedarse pero no asiste hoy
+        if (!seenPresentRosterIds.has(s.id) && s.tipoHabitual === "fijo") {
+          const normName = (s.nombre || "").trim().toLowerCase();
+          absentNamesSeen.add(normName);
           ausentes.push({
             id: s.id,
             nombre: s.nombre,
@@ -4058,39 +4098,46 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
         }
       });
 
-      // Añadir los alumnos especiales manuales que comieron hoy (sin rosterId)
-      especialesHoy.forEach(e => {
-        if (!e.rosterId) {
-          presentes.push({
-            nombre: e.nombre,
-            nota: e.nota || "Dieta especial ocasional",
-            clase: `${r.curso} ${r.letra}`,
-            etapa: r.etapa,
-            dietaBlanda: Boolean(e.dietaBlanda),
-            telefono: e.telefono || "",
-            medicacion: e.medicacion || "",
-            indicaciones: e.indicaciones || "",
-            option: e.option || (r.esExcursion ? "picnic" : "comedor"),
-            esManual: true
-          });
-        }
-      });
+      // Respaldo: si el parte guardó especialesAusentes y el roster aún no cargó o cambió
+      if (Array.isArray(r.especialesAusentes)) {
+        r.especialesAusentes.forEach((a, idx) => {
+          const rawName = (a.nombre || "").trim();
+          if (!rawName) return;
+          // Extraer nombre limpio y nota entre paréntesis si venía como "Nombre (Alergia)"
+          const matchParen = rawName.match(/^([^(]+)\((.+)\)$/);
+          const cleanName = matchParen ? matchParen[1].trim() : rawName;
+          const cleanNota = matchParen ? matchParen[2].trim() : (a.nota && a.nota !== "Ausente" ? a.nota : "Dieta Especial");
+          const normName = cleanName.toLowerCase();
+          if (!absentNamesSeen.has(normName)) {
+            absentNamesSeen.add(normName);
+            ausentes.push({
+              id: `aus_${r.id}_${idx}`,
+              nombre: cleanName,
+              nota: cleanNota,
+              clase: `${r.curso} ${r.letra}`,
+              etapa: r.etapa,
+              dietaBlanda: false,
+              telefono: "",
+              medicacion: "",
+              indicaciones: ""
+            });
+          }
+        });
+      }
     });
 
     // 3. Compilar lista de dietas blandas (tanto estables presentes como ocasionales manuales)
-    registros.forEach(r => {
-      (r.especiales || []).forEach(e => {
-        if (e.dietaBlanda) {
-          dietasBlandas.push({
-            nombre: e.nombre,
-            clase: `${r.curso} ${r.letra}`,
-            etapa: r.etapa,
-            nota: e.nota || "Dieta Blanda",
-            option: e.option || (r.esExcursion ? "picnic" : "comedor"),
-            esManual: !e.rosterId
-          });
-        }
-      });
+    presentes.forEach(p => {
+      if (p.dietaBlanda || (p.nota || "").toLowerCase().includes("blanda")) {
+        dietasBlandas.push({
+          nombre: p.nombre,
+          clase: p.clase,
+          etapa: p.etapa,
+          nota: p.nota || "Dieta Blanda",
+          option: p.option,
+          esManual: p.esManual
+        });
+      }
     });
 
     return {
@@ -4226,6 +4273,42 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
 
     return mapped.filter(item => item.total > 0);
   }, [presentes]);
+
+  // Listas filtradas por etapa (Todas | Infantil | Primaria) para la Ficha de Cocina
+  const filteredPresentes = useMemo(() => {
+    if (dietStageFilter === "all") return presentes;
+    return presentes.filter(p => p.etapa === dietStageFilter);
+  }, [presentes, dietStageFilter]);
+
+  const filteredDietasBlandas = useMemo(() => {
+    if (dietStageFilter === "all") return dietasBlandas;
+    return dietasBlandas.filter(s => s.etapa === dietStageFilter);
+  }, [dietasBlandas, dietStageFilter]);
+
+  const filteredAusentes = useMemo(() => {
+    if (dietStageFilter === "all") return ausentes;
+    return ausentes.filter(s => s.etapa === dietStageFilter);
+  }, [ausentes, dietStageFilter]);
+
+  const filteredAllergySummary = useMemo(() => {
+    if (dietStageFilter === "all") return allergySummary;
+    return allergySummary
+      .map(item => {
+        const count = dietStageFilter === "Infantil" ? item.infantil : item.primaria;
+        return { ...item, displayTotal: count };
+      })
+      .filter(item => item.displayTotal > 0);
+  }, [allergySummary, dietStageFilter]);
+
+  const filteredConsolidatedDietGroups = useMemo(() => {
+    if (dietStageFilter === "all") return consolidatedDietGroups;
+    const out = {};
+    Object.entries(consolidatedDietGroups).forEach(([dietName, pupils]) => {
+      const f = pupils.filter(p => p.etapa === dietStageFilter);
+      if (f.length > 0) out[dietName] = f;
+    });
+    return out;
+  }, [consolidatedDietGroups, dietStageFilter]);
 
   return (
     <div className="space-y-4 animate-fade-in print:space-y-6">
@@ -4365,21 +4448,57 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
         )}
       </div>
 
-      {/* Alertas Críticas (Dietas Especiales y Ausentes) - Solo en vista diaria */}
-      {activeTab === "daily" && (stats.totalDietas > 0 || stats.totalAusencias > 0) && (
-        <div className="bg-gradient-to-r from-orange-100/60 to-amber-100/60 dark:from-orange-950/20 dark:to-amber-950/20 p-4 rounded-2xl border border-orange-200/50 dark:border-orange-900/30 flex justify-between items-center print:border-black print:bg-white animate-scale-up">
-           <div className="flex gap-4">
-              {stats.totalDietas > 0 && (
-                <div className="font-bold text-orange-800 dark:text-orange-300 flex gap-2 items-center text-sm">
-                  <Salad className="w-5 h-5 text-orange-600"/> {stats.totalDietas} Dietas Especiales
-                </div>
+      {/* Alertas Críticas (Dietas Especiales, Dietas Blandas y Ausentes) - Solo en vista diaria */}
+      {activeTab === "daily" && (presentes.length > 0 || dietasBlandas.length > 0 || ausentes.length > 0) && (
+        <div className="bg-gradient-to-r from-orange-50 via-amber-50/80 to-red-50/60 dark:from-orange-950/25 dark:via-amber-950/20 dark:to-red-950/20 p-3.5 rounded-2xl border border-orange-200/70 dark:border-orange-900/40 flex flex-wrap gap-2 justify-between items-center print:border-black print:bg-white animate-scale-up">
+           <div className="flex flex-wrap gap-2 items-center">
+              {presentes.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => scrollToDietDetail("all")}
+                  className="font-extrabold text-orange-900 dark:text-orange-200 bg-white/80 dark:bg-slate-900/70 hover:bg-white px-3 py-1.5 rounded-xl border border-orange-200/80 dark:border-orange-800/60 flex gap-1.5 items-center text-xs shadow-xs active:scale-95 transition-all cursor-pointer"
+                >
+                  <Salad className="w-4 h-4 text-orange-600 shrink-0"/>
+                  <span>{presentes.length} Dietas Especiales</span>
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                    ({presentesInfantil.length} Inf • {presentesPrimaria.length} Pri)
+                  </span>
+                </button>
               )}
-              {stats.totalAusencias > 0 && (
-                <div className="font-bold text-red-800 dark:text-red-300 flex gap-2 items-center text-sm">
-                  <AlertTriangle className="w-5 h-5 text-red-600"/> {stats.totalAusencias} Ausencias Especiales
-                </div>
+              {dietasBlandas.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => scrollToDietDetail(dietasBlandasInfantil.length > 0 && dietasBlandasPrimaria.length === 0 ? "Infantil" : "all")}
+                  className="font-extrabold text-emerald-900 dark:text-emerald-200 bg-emerald-50/90 dark:bg-emerald-950/50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl border border-emerald-300/80 dark:border-emerald-800 flex gap-1.5 items-center text-xs shadow-xs active:scale-95 transition-all cursor-pointer"
+                >
+                  <span>🍲 {dietasBlandas.length} {dietasBlandas.length === 1 ? "Dieta Blanda" : "Dietas Blandas"}</span>
+                  <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                    ({dietasBlandasInfantil.length} Inf • {dietasBlandasPrimaria.length} Pri)
+                  </span>
+                </button>
+              )}
+              {ausentes.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => scrollToDietDetail("all")}
+                  className="font-extrabold text-red-900 dark:text-red-200 bg-red-50/90 dark:bg-red-950/50 hover:bg-red-100 px-3 py-1.5 rounded-xl border border-red-200/80 dark:border-red-800 flex gap-1.5 items-center text-xs shadow-xs active:scale-95 transition-all cursor-pointer"
+                >
+                  <AlertTriangle className="w-4 h-4 text-red-600 shrink-0"/>
+                  <span>{ausentes.length} {ausentes.length === 1 ? "Ausencia Especial" : "Ausencias Especiales"}</span>
+                  <span className="text-[10px] font-bold text-red-700 dark:text-red-300">
+                    ({ausentesInfantil.length} Inf • {ausentesPrimaria.length} Pri)
+                  </span>
+                </button>
               )}
            </div>
+           <button
+             type="button"
+             onClick={() => scrollToDietDetail("all")}
+             className="text-[11px] font-black text-orange-800 dark:text-orange-300 hover:underline flex items-center gap-1 print:hidden cursor-pointer"
+           >
+             <span>Ver detalle abajo</span>
+             <ChevronDown className="w-3.5 h-3.5" />
+           </button>
         </div>
       )}
 
@@ -4682,7 +4801,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                   onClick={() => {
                     setKitchenMode("simple");
                     setShowClasses(false);
-                    setShowDietDetail(false);
+                    setShowDietDetail(true);
                     setShowObservations(false);
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
@@ -4721,7 +4840,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                   if (onOpenMenu) {
                     onOpenMenu();
                   } else {
-                    window.open(appSettings?.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing", "_blank", "noopener,noreferrer");
+                    window.open(appSettings?.menuUrl || "https://drive.google.com/file/d/1VJPKG-rAouCZ-VM1wiFigqdDh3iJ3S61/view?usp=drive_link", "_blank", "noopener,noreferrer");
                   }
                 }}
                 className="px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl text-xs font-black transition-all flex items-center gap-1.5 shadow-md shadow-emerald-950/20 active:scale-95 border border-emerald-400/30 cursor-pointer"
@@ -4992,6 +5111,27 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                     </div>
                   </div>
 
+                  {/* Resumen inmediato de Alergias, Dietas Blandas y Ausencias en Infantil */}
+                  {(presentesInfantil.length > 0 || dietasBlandasInfantil.length > 0 || ausentesInfantil.length > 0) && (
+                    <button
+                      type="button"
+                      onClick={() => scrollToDietDetail("Infantil")}
+                      className="w-full flex flex-wrap items-center justify-between gap-1.5 bg-pink-500/25 hover:bg-pink-500/35 border border-pink-300/30 rounded-xl px-2.5 py-1.5 text-[10.5px] font-extrabold text-white transition-all active:scale-95 cursor-pointer print:bg-pink-50 print:text-black print:border-pink-200"
+                      title="Ver el detalle de dietas blandas, alergias y ausencias de Infantil"
+                    >
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="bg-white/20 px-2 py-0.5 rounded-md">🥗 {presentesInfantil.length} alergias/esp</span>
+                        <span className={`px-2 py-0.5 rounded-md ${dietasBlandasInfantil.length > 0 ? "bg-emerald-400/40 text-white font-black" : "bg-white/10 text-pink-100/80"}`}>
+                          🍲 {dietasBlandasInfantil.length} {dietasBlandasInfantil.length === 1 ? "blanda" : "blandas"}
+                        </span>
+                        <span className={`px-2 py-0.5 rounded-md ${ausentesInfantil.length > 0 ? "bg-red-500/50 text-white font-black" : "bg-white/10 text-pink-100/80"}`}>
+                          🚫 {ausentesInfantil.length} {ausentesInfantil.length === 1 ? "falta" : "faltan"}
+                        </span>
+                      </div>
+                      <span className="text-[10px] text-pink-100 underline print:hidden">Ver detalle ↓</span>
+                    </button>
+                  )}
+
                   {/* Los 3 grupos de cada curso de Infantil a golpe de vista rápido */}
                   <div className="space-y-2">
                     {stats.totalesCursosInfantil.map(c => (
@@ -5026,6 +5166,27 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                       6 Cursos
                     </span>
                   </div>
+
+                  {/* Resumen inmediato de Alergias, Dietas Blandas y Ausencias en Primaria */}
+                  {(presentesPrimaria.length > 0 || dietasBlandasPrimaria.length > 0 || ausentesPrimaria.length > 0) && (
+                    <button
+                      type="button"
+                      onClick={() => scrollToDietDetail("Primaria")}
+                      className="w-full flex flex-wrap items-center justify-between gap-1.5 bg-blue-500/25 hover:bg-blue-500/35 border border-blue-300/30 rounded-xl px-2.5 py-1.5 text-[10.5px] font-extrabold text-white transition-all active:scale-95 cursor-pointer print:bg-blue-50 print:text-black print:border-blue-200"
+                      title="Ver el detalle de dietas blandas, alergias y ausencias de Primaria"
+                    >
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="bg-white/20 px-2 py-0.5 rounded-md">🥗 {presentesPrimaria.length} alergias/esp</span>
+                        <span className={`px-2 py-0.5 rounded-md ${dietasBlandasPrimaria.length > 0 ? "bg-emerald-400/40 text-white font-black" : "bg-white/10 text-blue-100/80"}`}>
+                          🍲 {dietasBlandasPrimaria.length} {dietasBlandasPrimaria.length === 1 ? "blanda" : "blandas"}
+                        </span>
+                        <span className={`px-2 py-0.5 rounded-md ${ausentesPrimaria.length > 0 ? "bg-red-500/50 text-white font-black" : "bg-white/10 text-blue-100/80"}`}>
+                          🚫 {ausentesPrimaria.length} {ausentesPrimaria.length === 1 ? "falta" : "faltan"}
+                        </span>
+                      </div>
+                      <span className="text-[10px] text-blue-100 underline print:hidden">Ver detalle ↓</span>
+                    </button>
+                  )}
 
                   {/* Resumen de Primaria por Cursos y Grupos Activos */}
                   <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
@@ -5304,55 +5465,178 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                 )}
               </div>
 
-              {/* 2. ACORDEÓN: FICHA COMPLETA DE DIETAS Y ALERGIAS */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/70 dark:border-slate-800 overflow-hidden">
+              {/* 2. ACORDEÓN (ABIERTO POR DEFECTO): FICHA COMPLETA DE DIETAS, BLANDAS, ALERGIAS Y AUSENCIAS */}
+              <div id="ficha-dietas-cocina" className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border-2 border-emerald-200/70 dark:border-emerald-900/50 overflow-hidden scroll-mt-24">
                 <button
                   type="button"
                   onClick={() => setShowDietDetail(!showDietDetail)}
-                  className="w-full px-5 py-4 flex justify-between items-center bg-slate-50/70 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left print:hidden"
+                  className="w-full px-4 sm:px-5 py-4 flex flex-wrap justify-between items-center gap-2 bg-emerald-50/50 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-800 transition-colors text-left print:hidden"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <ClipboardCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                    <span className="font-bold text-xs text-slate-800 dark:text-slate-100 uppercase tracking-wider">
-                      Ficha Completa de Dietas, Alérgenos y Ausencias
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <ClipboardCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <span className="font-black text-xs text-slate-800 dark:text-slate-100 uppercase tracking-wider">
+                      Dietas Blandas, Alergias y Ausencias
                     </span>
                     <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-extrabold px-2 py-0.5 rounded-full">
-                      {presentes.length} raciones especiales
+                      🥗 {presentes.length} especiales
+                    </span>
+                    <span className="text-[10px] bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 font-extrabold px-2 py-0.5 rounded-full">
+                      🍲 {dietasBlandas.length} blandas
+                    </span>
+                    <span className="text-[10px] bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300 font-extrabold px-2 py-0.5 rounded-full">
+                      🚫 {ausentes.length} ausentes
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
-                    <span>{showDietDetail ? "Ocultar ficha" : "Ver ficha completa"}</span>
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400">
+                    <span>{showDietDetail ? "Ocultar" : "Ver ficha"}</span>
                     <ChevronDown className={`w-4 h-4 transition-transform ${showDietDetail ? "rotate-180" : ""}`} />
                   </div>
                 </button>
 
                 {(showDietDetail || kitchenMode === "detailed") && (
-                  <div className="p-5 border-t border-slate-100 dark:border-slate-800 space-y-5 animate-fade-in print:border-none print:p-0">
+                  <div className="p-4 sm:p-5 border-t border-slate-100 dark:border-slate-800 space-y-5 animate-fade-in print:border-none print:p-0">
+
+                    {/* Selector rápido por Etapa (Todas | Infantil | Primaria) */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/70 p-2 rounded-2xl border border-slate-200/70 dark:border-slate-700 print:hidden">
+                      <span className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider pl-2">
+                        Filtrar cocina por etapa:
+                      </span>
+                      <div className="grid grid-cols-3 gap-1.5 w-full sm:w-auto">
+                        <button
+                          type="button"
+                          onClick={() => { triggerHaptic(8); setDietStageFilter("all"); }}
+                          className={`px-3 py-1.5 rounded-xl text-[11px] font-black transition-all cursor-pointer ${
+                            dietStageFilter === "all"
+                              ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm"
+                              : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+                          }`}
+                        >
+                          Todas ({presentes.length})
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => { triggerHaptic(8); setDietStageFilter("Infantil"); }}
+                          className={`px-3 py-1.5 rounded-xl text-[11px] font-black transition-all cursor-pointer ${
+                            dietStageFilter === "Infantil"
+                              ? "bg-pink-600 text-white shadow-sm shadow-pink-500/25"
+                              : "bg-white dark:bg-slate-900 text-pink-700 dark:text-pink-300 border border-pink-200 dark:border-pink-900/60"
+                          }`}
+                        >
+                          🍼 Infantil ({presentesInfantil.length} / {ausentesInfantil.length}F)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => { triggerHaptic(8); setDietStageFilter("Primaria"); }}
+                          className={`px-3 py-1.5 rounded-xl text-[11px] font-black transition-all cursor-pointer ${
+                            dietStageFilter === "Primaria"
+                              ? "bg-blue-600 text-white shadow-sm shadow-blue-500/25"
+                              : "bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900/60"
+                          }`}
+                        >
+                          🎒 Primaria ({presentesPrimaria.length} / {ausentesPrimaria.length}F)
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* BLOQUE PRIORITARIO: Dietas Blandas + Ausentes (No preparar) visibles arriba */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                      {/* Dietas Blandas */}
+                      <div className="bg-emerald-50/40 dark:bg-emerald-950/15 border border-emerald-200/70 dark:border-emerald-900/40 rounded-2xl p-4 space-y-3 text-left">
+                        <div className="flex items-center justify-between gap-2 pb-2 border-b border-emerald-200/50 dark:border-emerald-900/40">
+                          <h4 className="font-black text-emerald-900 dark:text-emerald-300 text-xs flex items-center gap-2 uppercase tracking-wider">
+                            <span>🍲</span>
+                            <span>Dietas Blandas ({filteredDietasBlandas.length})</span>
+                          </h4>
+                          <span className="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400">
+                            {dietasBlandasInfantil.length} Inf • {dietasBlandasPrimaria.length} Pri
+                          </span>
+                        </div>
+                        {filteredDietasBlandas.length === 0 ? (
+                          <div className="py-3 text-center text-slate-400 dark:text-slate-500 italic text-xs">
+                            No hay solicitudes de dieta blanda{dietStageFilter !== "all" ? ` en ${dietStageFilter}` : ""} hoy.
+                          </div>
+                        ) : (
+                          <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                            {filteredDietasBlandas.map((dbStudent, idx) => (
+                              <div key={`db-${idx}`} className="p-2.5 bg-white dark:bg-slate-900 border border-emerald-200/70 dark:border-emerald-900/40 rounded-xl flex justify-between items-center gap-2 text-xs shadow-xs">
+                                <div className="min-w-0">
+                                  <span className="font-extrabold text-emerald-900 dark:text-emerald-300 block truncate">{dbStudent.nombre}</span>
+                                  <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium">{dbStudent.nota}</span>
+                                </div>
+                                <span className={`shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-black uppercase ${
+                                  dbStudent.etapa === "Infantil"
+                                    ? "bg-pink-100 dark:bg-pink-950/60 text-pink-800 dark:text-pink-300 border border-pink-200/70 dark:border-pink-800/60"
+                                    : "bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60"
+                                }`}>
+                                  {dbStudent.clase} • {dbStudent.etapa}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Ausencias de Alumnos Especiales */}
+                      <div className="bg-red-50/40 dark:bg-red-950/15 border border-red-200/70 dark:border-red-900/40 rounded-2xl p-4 space-y-3 text-left">
+                        <div className="flex items-center justify-between gap-2 pb-2 border-b border-red-200/50 dark:border-red-900/40">
+                          <h4 className="font-black text-red-900 dark:text-red-300 text-xs flex items-center gap-2 uppercase tracking-wider">
+                            <UserX className="w-4 h-4 text-red-500" />
+                            <span>Ausentes - No preparar ({filteredAusentes.length})</span>
+                          </h4>
+                          <span className="text-[10px] font-extrabold text-red-700 dark:text-red-400">
+                            {ausentesInfantil.length} Inf • {ausentesPrimaria.length} Pri
+                          </span>
+                        </div>
+                        {filteredAusentes.length === 0 ? (
+                          <div className="py-3 text-center text-slate-400 dark:text-slate-500 italic text-xs">
+                            No hay ausencias de alumnos especiales{dietStageFilter !== "all" ? ` en ${dietStageFilter}` : ""} hoy.
+                          </div>
+                        ) : (
+                          <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                            {filteredAusentes.map((aStudent, idx) => (
+                              <div key={`aus-${idx}`} className="p-2.5 bg-white dark:bg-slate-900 border border-red-200/70 dark:border-red-900/40 rounded-xl flex justify-between items-center gap-2 text-xs shadow-xs">
+                                <div className="min-w-0">
+                                  <span className="font-extrabold text-slate-700 dark:text-slate-300 line-through block truncate">{aStudent.nombre}</span>
+                                  <span className="text-[10.5px] text-red-600/90 dark:text-red-400 font-semibold">{aStudent.nota}</span>
+                                </div>
+                                <span className={`shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-black uppercase ${
+                                  aStudent.etapa === "Infantil"
+                                    ? "bg-pink-100 dark:bg-pink-950/60 text-pink-800 dark:text-pink-300 border border-pink-200/70 dark:border-pink-800/60"
+                                    : "bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60"
+                                }`}>
+                                  {aStudent.clase} • {aStudent.etapa}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
                     
-                    {/* Resumen de Alergias y Dietas Especiales (Totales por tipo diferenciados únicamente por etapa) */}
-                    {allergySummary.length > 0 && (
+                    {/* Resumen de Alergias y Dietas Especiales (Totales por tipo diferenciados por etapa) */}
+                    {filteredAllergySummary.length > 0 && (
                       <div className="bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 space-y-3">
                         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-2 border-b border-slate-200/60 dark:border-slate-800">
-                          <div>
+                          <div className="text-left">
                             <h4 className="font-extrabold text-xs text-slate-800 dark:text-slate-100 uppercase tracking-wider flex items-center gap-1.5">
                               <Salad className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                              <span>Resumen de Alérgenos y Dietas (Totales por Tipo)</span>
+                              <span>Resumen de Alérgenos y Dietas {dietStageFilter !== "all" ? `(${dietStageFilter})` : "(Totales por Tipo)"}</span>
                             </h4>
                             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
                               Diferenciados por etapa: <strong className="text-pink-600 dark:text-pink-400">{presentesInfantil.length} Infantil</strong> • <strong className="text-blue-600 dark:text-blue-400">{presentesPrimaria.length} Primaria</strong>
                             </p>
                           </div>
                           <span className="text-[11px] bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-extrabold px-2.5 py-0.5 rounded-full">
-                            {presentes.length} {presentes.length === 1 ? "comensal" : "comensales"} en total
+                            {filteredPresentes.length} {filteredPresentes.length === 1 ? "comensal" : "comensales"} {dietStageFilter !== "all" ? `en ${dietStageFilter}` : "en total"}
                           </span>
                         </div>
 
                         {/* Tarjetas de Totales por Alérgeno */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                          {allergySummary.map(item => (
+                          {filteredAllergySummary.map(item => (
                             <div
                               key={item.key}
-                              className="p-3 bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 rounded-xl flex items-center justify-between shadow-xs"
+                              className="p-3 bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 rounded-xl flex items-center justify-between shadow-xs text-left"
                             >
                               <div className="flex items-center gap-2.5">
                                 <span className="text-xl shrink-0">{item.icon}</span>
@@ -5369,7 +5653,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                               </div>
                               <div className="text-right pl-2">
                                 <span className="text-xl font-black text-slate-900 dark:text-white">
-                                  {item.total}
+                                  {dietStageFilter === "all" ? item.total : item.displayTotal}
                                 </span>
                               </div>
                             </div>
@@ -5379,10 +5663,10 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                     )}
 
                     {/* Matriz de Emplatado por Alergia con Checklist Interactivo */}
-                    {Object.keys(consolidatedDietGroups).length > 0 && (() => {
+                    {Object.keys(filteredConsolidatedDietGroups).length > 0 && (() => {
                       const allTrayKeys = [];
-                      Object.entries(consolidatedDietGroups).forEach(([dietName, pupils]) => {
-                        pupils.forEach((p, idx) => allTrayKeys.push(`${dietName}_${p.clase}_${p.nombre}_${idx}`));
+                      Object.entries(filteredConsolidatedDietGroups).forEach(([dietName, pupils]) => {
+                        pupils.forEach((p, idx) => allTrayKeys.push(`${dietName}_${p.etapa}_${p.clase}_${p.nombre}_${idx}`));
                       });
                       const totalTrays = allTrayKeys.length;
                       const doneTrays = allTrayKeys.filter(k => platedMap[k]).length;
@@ -5393,7 +5677,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                             <div className="text-left">
                               <h4 className="font-extrabold text-xs text-amber-900 dark:text-amber-300 uppercase tracking-wider flex items-center gap-2">
-                                <Salad className="w-4 h-4 text-amber-600" /> Matriz de Emplatado: Dietas Confirmadas
+                                <Salad className="w-4 h-4 text-amber-600" /> Matriz de Emplatado: Dietas Confirmadas {dietStageFilter !== "all" ? `(${dietStageFilter})` : ""}
                               </h4>
                               <div className="flex items-center gap-2 mt-1 print:hidden">
                                 <span className={`text-[10.5px] font-extrabold px-2 py-0.5 rounded-full ${
@@ -5438,7 +5722,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                           </div>
 
                           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                            {Object.entries(consolidatedDietGroups).map(([dietName, pupils]) => (
+                            {Object.entries(filteredConsolidatedDietGroups).map(([dietName, pupils]) => (
                               <div key={dietName} className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-amber-200/60 dark:border-slate-800 shadow-xs text-xs">
                                 <div className="flex justify-between items-start font-bold border-b border-slate-100 dark:border-slate-800 pb-1.5 mb-1.5">
                                   <span className="text-amber-800 dark:text-amber-400">{dietName}</span>
@@ -5448,7 +5732,7 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                                 </div>
                                 <div className="space-y-1">
                                   {pupils.map((p, idx) => {
-                                    const trayKey = `${dietName}_${p.clase}_${p.nombre}_${idx}`;
+                                    const trayKey = `${dietName}_${p.etapa}_${p.clase}_${p.nombre}_${idx}`;
                                     const isPlated = !!platedMap[trayKey];
                                     return (
                                       <button
@@ -5471,8 +5755,12 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                                           </span>
                                           <span className="truncate">{p.nombre}</span>
                                         </span>
-                                        <span className="font-bold text-slate-700 dark:text-slate-300 shrink-0 text-[10px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded no-underline">
-                                          {p.clase} ({p.etapa})
+                                        <span className={`font-bold shrink-0 text-[10px] px-1.5 py-0.5 rounded no-underline ${
+                                          p.etapa === "Infantil"
+                                            ? "bg-pink-100 dark:bg-pink-950/60 text-pink-800 dark:text-pink-300"
+                                            : "bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300"
+                                        }`}>
+                                          {p.clase} • {p.etapa}
                                         </span>
                                       </button>
                                     );
@@ -5484,63 +5772,6 @@ function AdminView({ registros, selectedDate, setSelectedDate, loading, dataErro
                         </div>
                       );
                     })()}
-
-                    {/* Desglose 3 Columnas: Dietas Blandas / Alergias / Ausencias */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 divide-y lg:divide-y-0 lg:divide-x divide-slate-100 dark:divide-slate-800">
-                      {/* Dietas Blandas */}
-                      <div className="space-y-3 text-left">
-                        <h4 className="font-bold text-slate-700 dark:text-slate-200 text-xs flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800 uppercase tracking-wider">
-                          <Salad className="w-4 h-4 text-emerald-500" />
-                          <span>Dietas Blandas ({rosterSpecialsList.dietasBlandas.length})</span>
-                        </h4>
-                        {rosterSpecialsList.dietasBlandas.length === 0 ? (
-                          <div className="py-4 text-center text-slate-400 dark:text-slate-500 italic text-xs">
-                            No hay solicitudes de dieta blanda hoy.
-                          </div>
-                        ) : (
-                          <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
-                            {rosterSpecialsList.dietasBlandas.map((dbStudent, idx) => (
-                              <div key={`db-${idx}`} className="p-2.5 bg-emerald-50/40 dark:bg-emerald-950/10 border border-emerald-100/50 dark:border-emerald-900/30 rounded-xl flex justify-between items-center text-xs">
-                                <div>
-                                  <span className="font-bold text-emerald-800 dark:text-emerald-400 block">{dbStudent.nombre}</span>
-                                  <span className="text-[10px] text-slate-500 dark:text-slate-400">{dbStudent.nota}</span>
-                                </div>
-                                <span className="bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded text-[9px] uppercase font-bold">
-                                  {dbStudent.clase}
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Ausencias de Alumnos Especiales */}
-                      <div className="space-y-3 lg:pl-6 text-left pt-4 lg:pt-0">
-                        <h4 className="font-bold text-slate-700 dark:text-slate-200 text-xs flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800 uppercase tracking-wider">
-                          <UserX className="w-4 h-4 text-red-500" />
-                          <span>Ausentes - No preparar ({rosterSpecialsList.ausentes.length})</span>
-                        </h4>
-                        {rosterSpecialsList.ausentes.length === 0 ? (
-                          <div className="py-4 text-center text-slate-400 dark:text-slate-500 italic text-xs">
-                            No hay ausencias de alumnos especiales hoy.
-                          </div>
-                        ) : (
-                          <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
-                            {rosterSpecialsList.ausentes.map((aStudent, idx) => (
-                              <div key={`aus-${idx}`} className="p-2.5 bg-red-50/30 dark:bg-red-950/10 border border-red-100/50 dark:border-red-900/20 rounded-xl flex justify-between items-center text-xs">
-                                <div>
-                                  <span className="font-bold text-slate-700 dark:text-slate-300 line-through block">{aStudent.nombre}</span>
-                                  <span className="text-[10px] text-slate-400">{aStudent.nota}</span>
-                                </div>
-                                <span className="bg-red-100 dark:bg-red-950/50 text-red-700 dark:text-red-400 px-2 py-0.5 rounded text-[9px] uppercase font-bold">
-                                  {aStudent.clase}
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
                   </div>
                 )}
               </div>
@@ -5763,7 +5994,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
   const [letrasInput, setLetrasInput] = useState(settings.letras.join(", "));
   const [cursosInfantilInput, setCursosInfantilInput] = useState(settings.cursosInfantil.join(", "));
   const [cursosPrimariaInput, setCursosPrimariaInput] = useState(settings.cursosPrimaria.join(", "));
-  const [menuUrlInput, setMenuUrlInput] = useState(settings.menuUrl || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing");
+  const [menuUrlInput, setMenuUrlInput] = useState(settings.menuUrl || "https://drive.google.com/file/d/1VJPKG-rAouCZ-VM1wiFigqdDh3iJ3S61/view?usp=drive_link");
   const [incidenciasUrlInput, setIncidenciasUrlInput] = useState(settings.incidenciasUrl || "https://comedorcsb-incidencias.vercel.app/");
 
   // Roster permanente de alumnos
@@ -5832,7 +6063,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
       letras,
       cursosInfantil,
       cursosPrimaria,
-      menuUrl: menuUrlInput.trim() || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing",
+      menuUrl: menuUrlInput.trim() || "https://drive.google.com/file/d/1VJPKG-rAouCZ-VM1wiFigqdDh3iJ3S61/view?usp=drive_link",
       incidenciasUrl: incidenciasUrlInput.trim() || "https://comedorcsb-incidencias.vercel.app/"
     });
     showToast("Ajustes generales guardados correctamente.", "success");
@@ -6159,7 +6390,7 @@ function SettingsView({ settings, onSave, onReset, db, showToast, currentUser, i
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Enlace directo al documento o imagen del menú mensual alojado en Google Drive o la web.</p>
               </div>
               <a 
-                href={menuUrlInput || "https://drive.google.com/file/d/14xPM60uBM2v-4ZvlOriwGMQZ1bP4XvQn/view?usp=sharing"} 
+                href={menuUrlInput || "https://drive.google.com/file/d/1VJPKG-rAouCZ-VM1wiFigqdDh3iJ3S61/view?usp=drive_link"} 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center gap-1.5 shrink-0 active:scale-95"

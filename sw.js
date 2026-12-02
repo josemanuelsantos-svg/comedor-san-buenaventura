@@ -1,4 +1,4 @@
-const CACHE_NAME = 'comedor-sb-v5';
+const CACHE_NAME = 'comedor-sb-v6';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
